@@ -70,11 +70,17 @@ function getConfig(env = process.env) {
  */
 function getRuntimeConfig(env = process.env, headers = {}) {
   const base = getConfig(env);
-  const userApiKey = getHeaderCaseInsensitive(headers, 'x-llm-api-key');
+  const rawUserApiKey = getHeaderCaseInsensitive(headers, 'x-llm-api-key');
 
-  if (!userApiKey) {
+  if (!rawUserApiKey) {
     return base;
   }
+
+  const userApiKey = rawUserApiKey
+    .replace(/^['"]|['"]$/g, '')
+    .trim()
+    .replace(/^Bearer\s+/i, '')
+    .trim();
 
   // Reject obviously invalid/oversized key values
   if (userApiKey.length < 8 || userApiKey.length > 300) {

@@ -9,7 +9,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
 
 const { getConfig, getRuntimeConfig } = require('../netlify/functions/lib/config');
-const { LlmError } = require('../netlify/functions/lib/llm-adapter');
+const { LlmError, mapHttpError, redactPotentialKeys } = require('../netlify/functions/lib/llm-adapter');
 const { selectTrustedSources } = require('../netlify/functions/lib/trusted-sources');
 const {
   isAllowedUrl,
@@ -95,6 +95,19 @@ test('getRuntimeConfig prefers user BYOK headers over server env and rejects inv
   const noHeader = getRuntimeConfig({}, {});
   assert.equal(noHeader.hasApiKey, false);
   assert.equal(noHeader.keySource, 'none');
+
+  const bearerStripped = getRuntimeConfig({}, { 'x-llm-api-key': '  "Bearer sk-test123456789"  ', 'x-llm-provider': 'openai' });
+  assert.equal(bearerStripped.hasApiKey, true);
+  assert.equal(bearerStripped.apiKey, 'sk-test123456789');
+
+  const userAuthErr = mapHttpError(401, 'OpenAI', { keySource: 'user-header', detail: 'Incorrect API key provided: sk-secret12345678' });
+  assert.match(userAuthErr.userMessage, /AI Settings/);
+  assert.doesNotMatch(userAuthErr.userMessage, /server environment variables/i);
+  assert.doesNotMatch(userAuthErr.userMessage, /sk-secret12345678/);
+  assert.equal(redactPotentialKeys('Key AIzaSyDummyKey123456789 bad'), 'Key AIza*** bad');
+
+  const modelErr = mapHttpError(404, 'OpenAI', { keySource: 'user-header', detail: 'model not found' });
+  assert.equal(modelErr.code, 'LLM_MODEL_NOT_FOUND');
 });
 
 test('selectTrustedSources prioritizes official docs and MDN', () => {

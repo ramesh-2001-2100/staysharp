@@ -35,18 +35,59 @@ async function fetchWithTimeout(url, options, timeoutMs) {
   }
 }
 
-function mapHttpError(status, provider) {
+function redactPotentialKeys(text) {
+  return String(text || '')
+    .replace(/sk-[a-zA-Z0-9_-]{8,}/g, 'sk-***')
+    .replace(/AIza[a-zA-Z0-9_-]{8,}/g, 'AIza***')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 180);
+}
+
+async function extractProviderDetail(res) {
+  try {
+    const data = await res.json();
+    const raw = data?.error?.message || data?.message || '';
+    return raw ? redactPotentialKeys(raw) : '';
+  } catch {
+    return '';
+  }
+}
+
+function mapHttpError(status, provider, { keySource = 'server-env', detail = '' } = {}) {
+  const isUserKey = keySource === 'user-header';
+  const safeDetail = detail ? redactPotentialKeys(detail) : '';
+  const suffix = safeDetail ? ` (${safeDetail})` : '';
+
   if (status === 401 || status === 403) {
     return new LlmError(
       'LLM_AUTH_ERROR',
-      `The ${provider} API key appears invalid or lacks permission. Please verify server environment variables.`,
+      isUserKey
+        ? `Your ${provider} API key was rejected (HTTP ${status})${suffix}. Double-check the key and provider in AI Settings.`
+        : `The ${provider} API key appears invalid or lacks permission${suffix}. Please verify server environment variables.`,
+      502
+    );
+  }
+  if (status === 404) {
+    return new LlmError(
+      'LLM_MODEL_NOT_FOUND',
+      isUserKey
+        ? `The ${provider} model was not found${suffix}. Leave the Model field blank in AI Settings to use the default.`
+        : `The configured ${provider} model was not found${suffix}.`,
+      502
+    );
+  }
+  if (status === 400) {
+    return new LlmError(
+      'LLM_BAD_REQUEST',
+      `The ${provider} request was rejected${suffix}. Check your provider and model in AI Settings.`,
       502
     );
   }
   if (status === 429) {
     return new LlmError(
       'LLM_RATE_LIMIT',
-      'The AI tutor is temporarily rate-limited. Please wait a few seconds and try again.',
+      `The ${provider} API is rate-limited or out of quota${suffix}. Please wait a moment and try again.`,
       429
     );
   }
@@ -59,7 +100,7 @@ function mapHttpError(status, provider) {
   }
   return new LlmError(
     'LLM_HTTP_ERROR',
-    `The AI provider returned an unexpected error (HTTP ${status}).`,
+    `The AI provider returned an unexpected error (HTTP ${status})${suffix}.`,
     502
   );
 }
@@ -100,7 +141,8 @@ async function callGemini({ config, systemPrompt, userPrompt, expectJson, maxTok
   );
 
   if (!res.ok) {
-    throw mapHttpError(res.status, 'Gemini');
+    const detail = await extractProviderDetail(res);
+    throw mapHttpError(res.status, 'Gemini', { keySource: config.keySource, detail });
   }
 
   const data = await res.json();
@@ -151,7 +193,8 @@ async function callOpenAI({ config, systemPrompt, userPrompt, expectJson, maxTok
   );
 
   if (!res.ok) {
-    throw mapHttpError(res.status, 'OpenAI');
+    const detail = await extractProviderDetail(res);
+    throw mapHttpError(res.status, 'OpenAI', { keySource: config.keySource, detail });
   }
 
   const data = await res.json();
@@ -195,7 +238,8 @@ async function callAnthropic({ config, systemPrompt, userPrompt, maxTokens, temp
   );
 
   if (!res.ok) {
-    throw mapHttpError(res.status, 'Anthropic');
+    const detail = await extractProviderDetail(res);
+    throw mapHttpError(res.status, 'Anthropic', { keySource: config.keySource, detail });
   }
 
   const data = await res.json();
@@ -223,7 +267,7 @@ const PROVIDERS = {
 
 /**
  * Generate text via the configured LLM provider.
- * Provider can be switched via LLM_PROVIDER env var without touching endpoints.
+ * Provider can be switched via LLM_PROVIDER env var or runtime BYOK headers.
  */
 async function generateCompletion({
   config,
@@ -237,7 +281,7 @@ async function generateCompletion({
   if (!config || !config.hasApiKey) {
     throw new LlmError(
       'MISSING_API_KEY',
-      'AI tutor is not configured yet. Please set LLM_API_KEY in Netlify Environment variables.',
+      'No API key provided. Add your own key in AI Settings, or use Offline Mode.',
       503
     );
   }
@@ -265,5 +309,7 @@ async function generateCompletion({
 module.exports = {
   LlmError,
   generateCompletion,
+  mapHttpError,
+  redactPotentialKeys,
   PROVIDERS
 };
