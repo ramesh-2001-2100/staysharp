@@ -1,0 +1,3605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StaySharp (LearnPath) — Personalized AI Tech Tutor</title>
+  <meta name="description" content="Personalized AI tutor for tech learners. Generate structured courses with simple words, everyday analogies, interactive SVG diagrams, code examples, and quick quizzes." />
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #f8fafc;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --placeholder: #94a3b8;
+      --code-foreground: #0f172a;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #0f172a;
+      --accent: #e0e7ff;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0891b2;
+      --chart-3: #d97706;
+      --chart-4: #16a34a;
+      --chart-5: #dc2626;
+      --chart-6: #4f46e5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --content: #0b1120;
+        --card: #111827;
+        --card-border: #1e293b;
+        --border: #1e293b;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --placeholder: #64748b;
+        --code-foreground: #e2e8f0;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #1e293b;
+        --secondary-foreground: #f1f5f9;
+        --accent: #1e3a8a;
+        --link: #60a5fa;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #ef4444;
+        --chart-1: #60a5fa;
+        --chart-2: #22d3ee;
+        --chart-3: #fbbf24;
+        --chart-4: #4ade80;
+        --chart-5: #f87171;
+        --chart-6: #818cf8;
+      }
+    }
+
+    /* Reset & base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, p { margin: 0; }
+    button, input {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+    button {
+      background: transparent;
+      border: 0 solid transparent;
+      padding: 0;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    input::placeholder { color: var(--placeholder); opacity: 1; }
+    pre, code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    svg text { font-family: inherit; }
+
+    /* Display & Layout */
+    .block { display: block; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .hidden { display: none !important; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-stretch { align-items: stretch; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    /* Positioning */
+    .relative { position: relative; }
+    .sticky { position: sticky; }
+    .fixed { position: fixed; }
+    .absolute { position: absolute; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .top-0 { top: 0; }
+    .top-7 { top: 1.75rem; }
+    .bottom-0 { bottom: 0; }
+    .left-\[13px\] { left: 13px; }
+    .z-10 { z-index: 10; }
+    .z-30 { z-index: 30; }
+    .z-50 { z-index: 50; }
+
+    /* Sizing */
+    .w-full { width: 100%; }
+    .w-px { width: 1px; }
+    .w-2 { width: 0.5rem; }
+    .w-6 { width: 1.5rem; }
+    .w-8 { width: 2rem; }
+    .w-12 { width: 3rem; }
+    .h-2 { height: 0.5rem; }
+    .h-6 { height: 1.5rem; }
+    .h-8 { height: 2rem; }
+    .h-12 { height: 3rem; }
+    .h-14 { height: 3.5rem; }
+    .h-full { height: 100%; }
+    .h-auto { height: auto; }
+    .min-h-screen { min-height: 100vh; }
+    .min-w-0 { min-width: 0; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-xl { max-width: 36rem; }
+    .max-w-3xl { max-width: 48rem; }
+    .max-w-7xl { max-width: 80rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+
+    /* Spacing */
+    .m-0 { margin: 0; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-5 { margin-top: 1.25rem; }
+    .mt-7 { margin-top: 1.75rem; }
+    .mt-10 { margin-top: 2.5rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-5 { margin-bottom: 1.25rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mb-8 { margin-bottom: 2rem; }
+
+    .p-0 { padding: 0; }
+    .p-1 { padding: 0.25rem; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pt-8 { padding-top: 2rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .pl-5 { padding-left: 1.25rem; }
+
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .gap-6 { gap: 1.5rem; }
+
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+
+    /* Typography */
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .uppercase { text-transform: uppercase; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .list-disc { list-style-type: disc; }
+    .list-none { list-style-type: none; }
+
+    /* Colors */
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--background\)\]\/95 { background-color: var(--background); }
+    @supports (backdrop-filter: blur(8px)) {
+      .backdrop-blur-sm { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--border\)\] { background-color: var(--border); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+
+    /* Borders & Radius */
+    .border { border-width: 1px; border-style: solid; border-color: var(--border); }
+    .border-t { border-top-width: 1px; border-top-style: solid; border-top-color: var(--border); }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: var(--border); }
+    .border-transparent { border-color: transparent; }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    /* Effects */
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.14), 0 8px 10px -6px rgba(0, 0, 0, 0.1); }
+    .opacity-40 { opacity: 0.4; }
+    .opacity-80 { opacity: 0.8; }
+    .opacity-90 { opacity: 0.9; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+
+    /* Interactions */
+    .cursor-pointer { cursor: pointer; }
+    .cursor-not-allowed { cursor: not-allowed; }
+    .transition-all { transition: all 0.15s ease; }
+    .transition-colors { transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease; }
+    .transition-opacity { transition: opacity 0.15s ease; }
+    .duration-300 { transition-duration: 300ms; }
+
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+    .hover\:text-\[var\(--primary\)\]:hover { color: var(--primary); }
+    .hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground); }
+    .hover\:bg-\[var\(--background\)\]:hover { background-color: var(--background); }
+    .hover\:bg-\[var\(--background\)\]\/60:hover { background-color: var(--secondary); }
+
+    .focus\:outline-none:focus { outline: none; }
+    .focus\:border-\[var\(--primary\)\]:focus { border-color: var(--primary); }
+    .focus\:ring-2:focus { box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25); }
+
+    /* Responsive visibility defaults (mobile first) */
+    .sm\:inline { display: none; }
+    .sm\:inline-block { display: none; }
+    .sm\:hidden { display: inline; }
+    .lg\:hidden { display: flex; }
+
+    /* Small screens >= 640px */
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline; }
+      .sm\:inline-block { display: inline-block; }
+      .sm\:hidden { display: none !important; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:w-auto { width: auto; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+      .sm\:py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+    }
+
+    /* Medium screens >= 768px */
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* Large screens >= 1024px */
+    @media (min-width: 1024px) {
+      .lg\:block { display: block !important; }
+      .lg\:hidden { display: none !important; }
+      .lg\:sticky { position: sticky; }
+      .lg\:top-20 { top: 5rem; }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-4 { grid-column: span 4 / span 4; }
+      .lg\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+
+    /* XL screens >= 1280px */
+    @media (min-width: 1280px) {
+      .xl\:col-span-3 { grid-column: span 3 / span 3; }
+      .xl\:col-span-9 { grid-column: span 9 / span 9; }
+    }
+
+    /* Animations & custom helpers */
+    .animate-spin { animation: spin 0.9s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .lesson-fade { animation: fadeSlideIn 0.24s ease-out; }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pulse-bar { animation: progressPulse 1.1s ease-in-out infinite; }
+    @keyframes progressPulse {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+    .svg-node { transition: transform 0.18s ease, stroke-width 0.18s ease, opacity 0.18s ease; }
+    .svg-node:hover { cursor: pointer; }
+    .code-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+    .code-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
+  <div id="app" class="flex flex-col min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background: var(--primary); color: var(--primary-foreground);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              <path d="M9 8h6"></path>
+              <path d="M9 12h4"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-semibold text-sm sm:text-base tracking-tight truncate">StaySharp</span>
+              <span class="text-xs px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hidden sm:inline-block">v1.1 AI</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-new-course" type="button" class="hidden px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors cursor-pointer">
+            + New Topic
+          </button>
+          <button id="btn-roadmap" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors flex items-center gap-1.5 cursor-pointer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="6" r="3"></circle>
+              <circle cx="18" cy="18" r="3"></circle>
+              <path d="M6 9v6a3 3 0 0 0 3 3h6"></path>
+            </svg>
+            <span class="hidden sm:inline">Product Roadmap</span>
+            <span class="sm:hidden">Roadmap</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+      <!-- VIEW 1: Landing / Prompt Generator -->
+      <section id="view-generator" class="max-w-3xl mx-auto py-4 sm:py-10 lesson-fade">
+        <div class="text-center mb-8">
+          <h1 class="text-2xl sm:text-4xl font-bold tracking-tight mb-3">
+            What do you want to learn today?
+          </h1>
+          <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-xl mx-auto">
+            Type any tech topic and get a personalized mini-course written in simple words — complete with everyday analogies, interactive diagrams, examples, and quick quizzes.
+          </p>
+        </div>
+
+        <!-- Prompt Card -->
+        <form id="generate-form" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6 shadow-sm space-y-5">
+          <div>
+            <label for="topic-input" class="block text-xs font-medium text-[var(--muted-foreground)] mb-2">
+              Topic or question
+            </label>
+            <div class="relative">
+              <input
+                id="topic-input"
+                type="text"
+                placeholder="e.g., Docker containers, REST APIs, Python decorators, SQL indexing..."
+                autocomplete="off"
+                class="w-full px-4 py-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder-[var(--placeholder)] text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40 focus:border-[var(--primary)] transition-all"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Level Selector -->
+            <div>
+              <span class="block text-xs font-medium text-[var(--muted-foreground)] mb-2">Your level</span>
+              <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl border border-[var(--border)] bg-[var(--background)]" role="radiogroup" aria-label="Learner level">
+                <button type="button" data-level="beginner" class="level-btn py-2 px-2 text-xs font-medium rounded-lg transition-all cursor-pointer">
+                  Beginner
+                </button>
+                <button type="button" data-level="intermediate" class="level-btn py-2 px-2 text-xs font-medium rounded-lg transition-all cursor-pointer">
+                  Intermediate
+                </button>
+                <button type="button" data-level="advanced" class="level-btn py-2 px-2 text-xs font-medium rounded-lg transition-all cursor-pointer">
+                  Advanced
+                </button>
+              </div>
+              <p id="level-hint" class="text-xs text-[var(--muted-foreground)] mt-1.5">
+                Plain English, zero jargon, everyday analogies.
+              </p>
+            </div>
+
+            <!-- Depth Selector -->
+            <div>
+              <span class="block text-xs font-medium text-[var(--muted-foreground)] mb-2">Course depth</span>
+              <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl border border-[var(--border)] bg-[var(--background)]" role="radiogroup" aria-label="Course depth">
+                <button type="button" data-depth="3" class="depth-btn py-2 px-2 text-xs font-medium rounded-lg transition-all cursor-pointer">
+                  Quick (3 lessons)
+                </button>
+                <button type="button" data-depth="5" class="depth-btn py-2 px-2 text-xs font-medium rounded-lg transition-all cursor-pointer">
+                  Deep Dive (5 lessons)
+                </button>
+              </div>
+              <p id="depth-hint" class="text-xs text-[var(--muted-foreground)] mt-1.5">
+                Core mental model + visual diagrams (~10 min).
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <span id="form-error" class="text-xs text-[var(--error)] hidden">Please enter a topic you'd like to learn.</span>
+            <span class="text-xs text-[var(--muted-foreground)]" id="form-note">
+              MVP mode: generates structured lessons instantly in-browser.
+            </span>
+            <button
+              id="generate-btn"
+              type="submit"
+              class="w-full sm:w-auto px-6 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0"
+              style="background: var(--primary); color: var(--primary-foreground);"
+            >
+              <span>Generate Course</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- Quick Topic Suggestions -->
+        <div class="mt-7">
+          <p class="text-xs font-medium text-[var(--muted-foreground)] mb-3 text-center">
+            Or try one of these popular paths:
+          </p>
+          <div id="topic-chips" class="flex flex-wrap justify-center gap-2"></div>
+        </div>
+
+        <!-- How it works strip -->
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-[var(--border)] pt-8">
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--card)]">
+            <div class="text-xs font-semibold mb-1" style="color: var(--chart-1);">1. Simple Words</div>
+            <p class="text-xs text-[var(--muted-foreground)]">Every concept starts with plain language and a relatable real-world analogy tailored to your level.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--card)]">
+            <div class="text-xs font-semibold mb-1" style="color: var(--chart-2);">2. Visual Diagrams</div>
+            <p class="text-xs text-[var(--muted-foreground)]">Click through interactive step-by-step illustrations to see how everything connects under the hood.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--card)]">
+            <div class="text-xs font-semibold mb-1" style="color: var(--chart-3);">3. Examples & Checks</div>
+            <p class="text-xs text-[var(--muted-foreground)]">Copyable code snippets, line-by-line breakdowns, quick quizzes, and an inline follow-up tutor.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: Generating Animation State + Retry Error State -->
+      <section id="view-loading" class="hidden max-w-lg mx-auto py-12 sm:py-16 text-center lesson-fade">
+        <div id="loading-active">
+          <div class="w-12 h-12 rounded-2xl mx-auto mb-5 flex items-center justify-center border border-[var(--border)] bg-[var(--card)]">
+            <svg class="animate-spin" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round">
+              <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+            </svg>
+          </div>
+          <h2 id="loading-title" class="text-lg font-semibold mb-2">Designing your course...</h2>
+          <p id="loading-step" class="text-xs text-[var(--muted-foreground)] mb-6">Breaking down the topic into bite-sized lessons</p>
+          <div class="w-full h-2 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+            <div id="loading-bar" class="h-full rounded-full transition-all duration-300 pulse-bar" style="width: 15%; background: var(--primary);"></div>
+          </div>
+        </div>
+
+        <div id="loading-error" class="hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 text-left space-y-4">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-sm font-bold" style="background: var(--error); color: var(--primary-foreground);">!</div>
+            <div class="min-w-0">
+              <h2 class="text-base font-bold">Could not generate with AI</h2>
+              <p id="loading-error-message" class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1"></p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <button id="btn-retry-ai" type="button" class="flex-1 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer" style="background: var(--primary); color: var(--primary-foreground);">
+              Retry with AI
+            </button>
+            <button id="btn-use-offline" type="button" class="flex-1 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">
+              Use Offline Course
+            </button>
+          </div>
+          <button id="btn-edit-topic" type="button" class="w-full py-1.5 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+            ← Edit topic
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 3: Course & Lesson Workspace -->
+      <section id="view-course" class="hidden">
+        <!-- Mobile roadmap toggle -->
+        <div class="lg:hidden mb-4 flex items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+          <button id="btn-mobile-roadmap" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium flex items-center gap-1.5 cursor-pointer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <span id="mobile-roadmap-label">Course Roadmap</span>
+          </button>
+          <span id="mobile-progress-text" class="text-xs text-[var(--muted-foreground)] font-medium"></span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Sidebar: Roadmap Timeline -->
+          <aside id="course-sidebar" class="hidden lg:block lg:col-span-4 xl:col-span-3 lg:sticky lg:top-20 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5">
+            <div class="mb-4">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span id="sidebar-level-badge" class="text-xs font-medium px-2 py-0.5 rounded-full border border-[var(--border)]"></span>
+                <span id="sidebar-duration" class="text-xs text-[var(--muted-foreground)]"></span>
+              </div>
+              <h2 id="sidebar-course-title" class="text-base font-bold tracking-tight mt-2"></h2>
+              <p id="sidebar-course-subtitle" class="text-xs text-[var(--muted-foreground)] mt-1"></p>
+            </div>
+
+            <!-- Progress bar -->
+            <div class="mb-5">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="text-[var(--muted-foreground)]">Progress</span>
+                <span id="progress-label" class="font-medium tabular-nums">0 / 0</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+                <div id="progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: var(--success);"></div>
+              </div>
+            </div>
+
+            <!-- Connected roadmap nodes -->
+            <nav id="roadmap-list" aria-label="Course lessons" class="space-y-1"></nav>
+
+            <!-- Level switcher inside course -->
+            <div class="mt-5 pt-4 border-t border-[var(--border)]">
+              <span class="block text-xs font-medium text-[var(--muted-foreground)] mb-2">Adjust difficulty</span>
+              <div class="grid grid-cols-3 gap-1">
+                <button type="button" data-switch-level="beginner" class="switch-level-btn py-1.5 text-xs rounded-lg border border-[var(--border)] transition-colors cursor-pointer">Beg</button>
+                <button type="button" data-switch-level="intermediate" class="switch-level-btn py-1.5 text-xs rounded-lg border border-[var(--border)] transition-colors cursor-pointer">Int</button>
+                <button type="button" data-switch-level="advanced" class="switch-level-btn py-1.5 text-xs rounded-lg border border-[var(--border)] transition-colors cursor-pointer">Adv</button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Lesson Content -->
+          <article id="lesson-container" class="lg:col-span-8 xl:col-span-9 min-w-0 space-y-5 lesson-fade">
+            <!-- Dynamically populated -->
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[var(--border)] py-4 px-4 sm:px-6 text-center text-xs text-[var(--muted-foreground)]">
+      StaySharp v1.1 · AI Tutor with trusted documentation retrieval · Export/import (v2) and Google Drive sync (v3) coming next.
+    </footer>
+  </div>
+
+  <!-- Product Roadmap Modal -->
+  <div id="roadmap-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(0, 0, 0, 0.55);" role="dialog" aria-modal="true" aria-labelledby="roadmap-modal-title">
+    <div class="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 shadow-xl">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <h3 id="roadmap-modal-title" class="text-base font-bold">Product Roadmap</h3>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">How StaySharp grows step by step</p>
+        </div>
+        <button id="btn-close-roadmap" type="button" class="p-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--background)] cursor-pointer" aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-semibold">v1.1 · AI Tutor + Trusted Docs</span>
+            <span class="text-xs font-medium px-2 py-0.5 rounded-full" style="background: var(--success); color: var(--background);">Live Now</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">Serverless LLM generation grounded in trusted docs (official docs, MDN, freeCodeCamp, Wikipedia), source transparency, and context-aware follow-up tutoring.</p>
+        </div>
+
+        <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] opacity-90">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-semibold">v2 · Save & Share</span>
+            <span class="text-xs text-[var(--muted-foreground)] px-2 py-0.5 rounded-full border border-[var(--border)]">Next</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">Export any generated course as JSON or Markdown, and re-import it later to pick up right where you left off.</p>
+        </div>
+
+        <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] opacity-80">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-semibold">v3 · Cloud Accounts</span>
+            <span class="text-xs text-[var(--muted-foreground)] px-2 py-0.5 rounded-full border border-[var(--border)]">Planned</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">Sign in with your account and persist courses, notes, and quiz progress directly to Google Drive or cloud storage.</p>
+        </div>
+      </div>
+
+      <div class="mt-5 flex justify-end">
+        <button id="btn-close-roadmap-footer" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer" style="background: var(--primary); color: var(--primary-foreground);">
+          Got it
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. STATE & CONSTANTS
+      // ============================================================
+      const LEVEL_META = {
+        beginner: {
+          label: 'Beginner',
+          hint: 'Plain English, zero jargon, everyday analogies.',
+          tonePrefix: 'In simple words:'
+        },
+        intermediate: {
+          label: 'Intermediate',
+          hint: 'Practical patterns, how it fits in real apps, common trade-offs.',
+          tonePrefix: 'Practically speaking:'
+        },
+        advanced: {
+          label: 'Advanced',
+          hint: 'Internals, edge cases, scaling behavior, and architecture.',
+          tonePrefix: 'Under the hood:'
+        }
+      };
+
+      const POPULAR_TOPICS = [
+        { label: 'Docker Containers', query: 'Docker containers' },
+        { label: 'REST APIs', query: 'REST APIs' },
+        { label: 'Git Branching', query: 'Git branching' },
+        { label: 'React Hooks', query: 'React hooks' },
+        { label: 'SQL Indexing', query: 'SQL indexing' },
+        { label: 'Kubernetes', query: 'Kubernetes basics' },
+        { label: 'Load Balancing', query: 'Load balancing' },
+        { label: 'Async/Await in JS', query: 'Async await in JavaScript' }
+      ];
+
+      const state = {
+        selectedLevel: 'beginner',
+        selectedDepth: 5,
+        currentQuery: '',
+        course: null,
+        activeLessonIndex: 0,
+        completed: new Set(),
+        quizAnswers: {},   // { lessonIdx: selectedOptionIdx }
+        diagramStep: 0,
+        followUps: {},     // { lessonIdx: [{q, a, mode}] }
+        followUpPending: {}, // { lessonIdx: boolean }
+        followUpError: {},   // { lessonIdx: { q, message } }
+        lastGenerationError: null,
+        mobileSidebarOpen: false
+      };
+
+      // ============================================================
+      // 2. CURATED CURRICULUM BANK (Rich, accurate, multi-level)
+      // ============================================================
+      const CURRICULUM_BANK = [
+        {
+          id: 'docker',
+          keywords: ['docker', 'container', 'dockerfile', 'image', 'compose'],
+          title: 'Docker Containers',
+          subtitle: 'Package apps so they run the same way everywhere.',
+          lessons: [
+            {
+              title: 'Why Containers Exist',
+              minutes: 3,
+              explain: {
+                beginner: 'Have you ever heard a developer say, "It works on my machine!"? Docker solves that by wrapping your app together with everything it needs (the exact code, language version, and libraries) into one tidy box called a container.',
+                intermediate: 'Containers package your application and its user-space dependencies into an isolated process running on the host OS kernel. Unlike virtual machines, they share the kernel, starting in milliseconds with minimal overhead.',
+                advanced: 'Docker builds on Linux kernel primitives: namespaces isolate PID, network, mount, and IPC views, while cgroups enforce CPU/memory quotas. This gives VM-like predictability with native process performance.'
+              },
+              analogy: 'Think of a shipping container: whether it is placed on a truck, a train, or a cargo ship, the goods inside stay identical and never break because the box is standardized.',
+              diagram: {
+                type: 'shipping',
+                title: 'How Docker packages your app',
+                steps: [
+                  { label: 'Your Code', desc: 'Your app files (Node, Python, Go, etc.).' },
+                  { label: 'Dependencies', desc: 'Exact library versions and runtime locked together.' },
+                  { label: 'Container Image', desc: 'A read-only blueprint you can share anywhere.' },
+                  { label: 'Running Container', desc: 'A live, isolated box running on any computer or cloud.' }
+                ]
+              },
+              codeTitle: 'Run your first container',
+              codeLang: 'bash',
+              code: `# Download and run a tiny test container
+docker run hello-world
+
+# Start an Nginx web server on port 8080
+docker run -d -p 8080:80 --name my-web nginx`,
+              breakdown: [
+                'docker run pulls the image (if missing) and starts a container from it.',
+                '-d runs it in the background (detached mode).',
+                '-p 8080:80 connects your laptop port 8080 to the container port 80.'
+              ],
+              takeaways: [
+                'Containers eliminate "works on my machine" surprises.',
+                'They are lighter and start much faster than full virtual machines.',
+                'The same container runs on your laptop, staging, and production.'
+              ],
+              quiz: {
+                q: 'What is the main advantage of a container over a traditional virtual machine?',
+                options: [
+                  'It shares the host OS kernel, making it lighter and faster to start',
+                  'It requires a separate hardware server for every app',
+                  'It eliminates the need to write code'
+                ],
+                correct: 0,
+                feedback: 'Spot on! Because containers share the host OS kernel instead of booting a full guest OS, they start in milliseconds and use far less memory.'
+              }
+            },
+            {
+              title: 'Images vs. Containers',
+              minutes: 3,
+              explain: {
+                beginner: 'An image is like a recipe or a blueprint. A container is the actual cake you bake from that recipe. You can bake ten identical cakes (containers) from a single recipe (image).',
+                intermediate: 'Images are immutable, layered filesystems stored locally or in a registry like Docker Hub. When you start a container, Docker adds a thin writable layer on top of the read-only image layers.',
+                advanced: 'OverlayFS stacks read-only lower layers with a copy-on-write (CoW) upper layer. Unchanged files are shared across all running containers from the same image, keeping disk and page-cache usage low.'
+              },
+              analogy: 'An image is a PDF template. Each container is a printed copy you can scribble notes on without changing the original PDF.',
+              diagram: {
+                type: 'layers',
+                title: 'Layered image + writable container',
+                steps: [
+                  { label: 'Base OS Layer', desc: 'Minimal Linux filesystem (e.g., Alpine Linux).' },
+                  { label: 'Runtime Layer', desc: 'Python or Node.js installed once and cached.' },
+                  { label: 'App Layer', desc: 'Your code and installed packages.' },
+                  { label: 'Writable Container', desc: 'Thin top layer created only when the container runs.' }
+                ]
+              },
+              codeTitle: 'Inspect images and running containers',
+              codeLang: 'bash',
+              code: `# List downloaded images (blueprints)
+docker images
+
+# List currently running containers (live instances)
+docker ps
+
+# Stop and remove a container (image stays safe)
+docker rm -f my-web`,
+              breakdown: [
+                'docker images shows all saved blueprints on your machine.',
+                'docker ps lists running containers; add -a to see stopped ones too.',
+                'Removing a container does NOT delete its source image.'
+              ],
+              takeaways: [
+                'One image can spawn many independent containers.',
+                'Images are read-only and made of reusable layers.',
+                'Deleting a container resets its temporary writable layer.'
+              ],
+              quiz: {
+                q: 'If you stop and delete a container, what happens to the image it was created from?',
+                options: [
+                  'The image stays intact so you can launch new containers from it',
+                  'The image is automatically deleted too',
+                  'The image turns into a virtual machine'
+                ],
+                correct: 0,
+                feedback: 'Correct! Images are read-only blueprints. Removing a container only removes that running instance.'
+              }
+            },
+            {
+              title: 'Writing a Dockerfile',
+              minutes: 4,
+              explain: {
+                beginner: 'A Dockerfile is just a short checklist that tells Docker how to build your image step by step: start with a language, copy your code, install packages, and say which command starts the app.',
+                intermediate: 'Docker caches each instruction in a Dockerfile as a layer. Ordering instructions from least-frequently changed (dependencies) to most-frequently changed (source code) makes rebuilds dramatically faster.',
+                advanced: 'Use multi-stage builds to separate build-time toolchains from slim runtime images, pin digest versions for reproducibility, and run as a non-root USER to minimize container attack surface.'
+              },
+              analogy: 'It is like IKEA assembly instructions written so clearly that a robot can follow them identically every time.',
+              diagram: {
+                type: 'flow',
+                title: 'From Dockerfile to running app',
+                steps: [
+                  { label: 'Dockerfile', desc: 'Plain text recipe listing build steps.' },
+                  { label: 'docker build', desc: 'Executes each line and caches layers.' },
+                  { label: 'Image', desc: 'Tagged snapshot like my-app:1.0.' },
+                  { label: 'docker run', desc: 'Launches the live container.' }
+                ]
+              },
+              codeTitle: 'A clean Node.js Dockerfile',
+              codeLang: 'dockerfile',
+              code: `FROM node:20-alpine
+WORKDIR /app
+
+# Copy package files first for better caching
+COPY package*.json ./
+RUN npm ci --omit=dev
+
+# Now copy the rest of your app
+COPY . .
+EXPOSE 3000
+CMD ["node", "server.js"]`,
+              breakdown: [
+                'FROM picks a lightweight starting image (Alpine keeps it small).',
+                'Copying package*.json before the rest lets Docker cache npm install.',
+                'CMD defines the default command executed when the container starts.'
+              ],
+              takeaways: [
+                'Keep frequently changing files (your source code) near the bottom.',
+                'Small base images like alpine build and deploy faster.',
+                'Use .dockerignore to skip node_modules, .git, and secrets.'
+              ],
+              quiz: {
+                q: 'Why do we copy package.json and run npm install BEFORE copying the rest of the code?',
+                options: [
+                  'So Docker can reuse the cached dependency layer when only app code changes',
+                  'Because Docker refuses to copy .js files before .json files',
+                  'To make the final image much larger'
+                ],
+                correct: 0,
+                feedback: 'Exactly! Caching layers saves huge amounts of time on rebuilds whenever you tweak your source code.'
+              }
+            },
+            {
+              title: 'Volumes & Keeping Data Safe',
+              minutes: 3,
+              explain: {
+                beginner: 'Remember how a container can be thrown away anytime? If a database lives inside it, deleting the container would wipe your data! Volumes are like an external hard drive plugged into the container so your data survives.',
+                intermediate: 'Named volumes are managed by Docker and persist outside the container lifecycle. Bind mounts map a specific host directory into the container — great for live-reloading code during development.',
+                advanced: 'Volumes bypass OverlayFS copy-on-write overhead, delivering near-native disk I/O for databases. For clustered deployments, volumes map to CSI-backed network block or distributed storage.'
+              },
+              analogy: 'A container is like a rented hotel room; a volume is your own suitcase that you take with you to the next room.',
+              diagram: {
+                type: 'balancer',
+                title: 'Shared persistent storage',
+                steps: [
+                  { label: 'Docker Volume', desc: 'Safe storage that lives outside any container.' },
+                  { label: 'App Container', desc: 'Reads and writes files or logs.' },
+                  { label: 'Database Container', desc: 'Stores persistent tables safely.' },
+                  { label: 'Backup / Next Ver', desc: 'Upgraded containers mount the same volume.' }
+                ]
+              },
+              codeTitle: 'Attach a named volume to Postgres',
+              codeLang: 'bash',
+              code: `# Create a named volume
+docker volume create pgdata
+
+# Mount it into a Postgres container
+docker run -d --name db \\
+  -e POSTGRES_PASSWORD=secret \\
+  -v pgdata:/var/lib/postgresql/data \\
+  postgres:16`,
+              breakdown: [
+                'docker volume create creates persistent storage managed by Docker.',
+                '-v pgdata:/var/lib/postgresql/data connects the volume to Postgres data.',
+                'Even if you delete and upgrade the db container, your data stays in pgdata.'
+              ],
+              takeaways: [
+                'Treat containers as disposable; keep important data in volumes.',
+                'Use named volumes for databases and bind mounts for local dev code.',
+                'Never store secrets directly inside a Dockerfile.'
+              ],
+              quiz: {
+                q: 'What should you use to make sure database files survive when a container is replaced?',
+                options: [
+                  'A Docker volume mounted to the database data folder',
+                  'Only using docker ps regularly',
+                  'Renaming the container'
+                ],
+                correct: 0,
+                feedback: 'Right! A mounted volume stores data outside the disposable container layer.'
+              }
+            },
+            {
+              title: 'Multi-Container Apps with Compose',
+              minutes: 4,
+              explain: {
+                beginner: 'Real apps rarely run alone — you usually have a website, an API server, and a database. Docker Compose lets you list all of them in one file and start the whole team with a single command.',
+                intermediate: 'Docker Compose defines services, networks, and volumes declaratively in compose.yaml. Services automatically discover each other by service name via Docker’s embedded DNS server.',
+                advanced: 'Compose supports healthcheck conditions (depends_on: condition: service_healthy), resource limits, secrets, and profiles for clean dev/test/staging parity.'
+              },
+              analogy: 'Instead of calling every musician separately, Docker Compose is the sheet music that starts the entire orchestra in sync.',
+              diagram: {
+                type: 'flow',
+                title: 'One command starts the stack',
+                steps: [
+                  { label: 'compose.yaml', desc: 'Defines web, api, and db services.' },
+                  { label: 'Private Network', desc: 'Containers talk using names like http://db:5432.' },
+                  { label: 'api + db', desc: 'Backend connects automatically to the database.' },
+                  { label: 'docker compose up', desc: 'Launches or stops everything together.' }
+                ]
+              },
+              codeTitle: 'Minimal compose.yaml',
+              codeLang: 'yaml',
+              code: `services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+  db:
+    image: postgres:16
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:`,
+              breakdown: [
+                'services defines each container in your stack (api and db).',
+                'Inside api, the database hostname is simply "db".',
+                'Run "docker compose up -d" to start everything and "down" to stop it.'
+              ],
+              takeaways: [
+                'Compose keeps multi-service setups repeatable and documented.',
+                'Containers in the same Compose file share a private DNS network.',
+                'One command spins up an entire local dev environment.'
+              ],
+              quiz: {
+                q: 'Inside the "api" service in Compose, what hostname should it use to reach the "db" service?',
+                options: [
+                  'db (the service name)',
+                  '192.168.1.1 always',
+                  'You cannot connect two containers'
+                ],
+                correct: 0,
+                feedback: 'Yes! Compose creates an internal DNS network where every service is reachable by its service name.'
+              }
+            }
+          ]
+        },
+        {
+          id: 'rest-api',
+          keywords: ['rest', 'api', 'http', 'endpoint', 'json', 'crud'],
+          title: 'REST APIs',
+          subtitle: 'How apps politely talk to each other over the internet.',
+          lessons: [
+            {
+              title: 'What Is a REST API?',
+              minutes: 3,
+              explain: {
+                beginner: 'An API is a messenger between two programs. When you open a weather app on your phone, the phone asks a server for today’s forecast, and the server replies with neat data (usually JSON).',
+                intermediate: 'REST (Representational State Transfer) is an architectural style built around stateless HTTP requests to resources identified by URLs. Clients send verbs (GET, POST, etc.) and receive structured representations.',
+                advanced: 'Strict REST constraints include client-server separation, statelessness, cacheability, uniform interface, and layered systems. Every request must carry full auth/context with no server-side session affinity required.'
+              },
+              analogy: 'Think of a waiter at a restaurant: you (the client) read the menu (docs), tell the waiter your order (request), and the waiter brings your food from the kitchen (server response).',
+              diagram: {
+                type: 'flow',
+                title: 'The request–response cycle',
+                steps: [
+                  { label: 'Client App', desc: 'Your browser or mobile app wants data.' },
+                  { label: 'HTTP Request', desc: 'GET /api/users/42 sent over the network.' },
+                  { label: 'API Server', desc: 'Checks auth, runs logic, queries the database.' },
+                  { label: 'JSON Response', desc: 'Returns status 200 OK with clean user data.' }
+                ]
+              },
+              codeTitle: 'A simple API request and response',
+              codeLang: 'javascript',
+              code: `// Request data from a REST endpoint
+const res = await fetch('https://api.example.com/books/42');
+const book = await res.json();
+
+console.log(book.title); // "Clean Architecture"`,
+              breakdown: [
+                'fetch() sends a GET request to the URL.',
+                'await res.json() parses the server’s JSON reply into an object.',
+                'Every request is independent — the server doesn’t remember previous ones.'
+              ],
+              takeaways: [
+                'APIs let web, mobile, and partner apps share the same backend.',
+                'URLs represent nouns (resources like /books), not actions.',
+                'JSON is the most common response format.'
+              ],
+              quiz: {
+                q: 'In the restaurant analogy, what role does the API play?',
+                options: [
+                  'The waiter carrying requests and responses between you and the kitchen',
+                  'The building’s parking lot',
+                  'The raw ingredients before they are bought'
+                ],
+                correct: 0,
+                feedback: 'Correct! The API acts as the messenger between your app (customer) and the server/database (kitchen).'
+              }
+            },
+            {
+              title: 'HTTP Methods & CRUD',
+              minutes: 3,
+              explain: {
+                beginner: 'Instead of inventing confusing URLs like /deleteUserNow, REST uses standard verbs to say what you want to do with a resource: GET to read, POST to create, PUT/PATCH to update, and DELETE to remove.',
+                intermediate: 'Methods also carry safety and idempotency guarantees: GET is safe and idempotent; PUT and DELETE are idempotent (repeating them produces the same state); POST is generally non-idempotent.',
+                advanced: 'Designing idempotent mutation endpoints (e.g., via Idempotency-Key headers on POST payments) lets clients safely retry after network timeouts without duplicating side effects.'
+              },
+              analogy: 'It is like grammar: the URL is the noun ("books"), and the HTTP method is the verb ("read", "add", "edit", "remove").',
+              diagram: {
+                type: 'layers',
+                title: 'Mapping CRUD to HTTP verbs',
+                steps: [
+                  { label: 'GET /books', desc: 'Read: fetch a list or single book.' },
+                  { label: 'POST /books', desc: 'Create: add a brand-new book.' },
+                  { label: 'PATCH /books/42', desc: 'Update: edit part of book #42.' },
+                  { label: 'DELETE /books/42', desc: 'Delete: remove book #42.' }
+                ]
+              },
+              codeTitle: 'Creating a resource with POST',
+              codeLang: 'javascript',
+              code: `await fetch('https://api.example.com/books', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ title: 'Deep Work', author: 'Cal Newport' })
+});`,
+              breakdown: [
+                'method: "POST" signals we are creating a new item.',
+                'Content-Type tells the server the body is JSON.',
+                'body carries the data serialized as a JSON string.'
+              ],
+              takeaways: [
+                'GET = read, POST = create, PUT/PATCH = update, DELETE = remove.',
+                'Keep URLs plural and noun-based (/users, /orders).',
+                'PUT replaces the whole object; PATCH updates specific fields.'
+              ],
+              quiz: {
+                q: 'Which HTTP method should you use to update ONLY the email field of an existing user?',
+                options: [
+                  'PATCH /users/7',
+                  'GET /users/7/email',
+                  'DELETE /users/7'
+                ],
+                correct: 0,
+                feedback: 'Nice! PATCH is specifically intended for partial updates to an existing resource.'
+              }
+            },
+            {
+              title: 'Status Codes Made Easy',
+              minutes: 3,
+              explain: {
+                beginner: 'Every API reply includes a 3-digit number that tells you how things went at a glance. Numbers starting with 2 mean success, 4 mean something was wrong with your request, and 5 mean the server ran into trouble.',
+                intermediate: 'Use semantic codes consistently: 201 Created for POST, 204 No Content for DELETE, 400 Bad Request for validation errors, 401 Unauthorized vs 403 Forbidden, and 429 Too Many Requests for rate limits.',
+                advanced: 'Pair status codes with machine-readable error bodies (RFC 9457 Problem Details) including a stable error code, human message, and trace ID for observability.'
+              },
+              analogy: 'They are like traffic lights: 2xx is green (all good), 3xx is a detour sign, 4xx is "check your ticket", and 5xx is "road closed on our end".',
+              diagram: {
+                type: 'balancer',
+                title: 'Quick guide to status families',
+                steps: [
+                  { label: '2xx Success', desc: '200 OK, 201 Created, 204 No Content.' },
+                  { label: '3xx Redirect', desc: '301 Moved Permanently, 304 Not Modified.' },
+                  { label: '4xx Client Error', desc: '400 Bad Input, 401 Unauth, 404 Not Found.' },
+                  { label: '5xx Server Error', desc: '500 Crash, 502 Bad Gateway, 503 Unavailable.' }
+                ]
+              },
+              codeTitle: 'Handling status codes cleanly',
+              codeLang: 'javascript',
+              code: `const res = await fetch('/api/profile');
+
+if (res.status === 401) {
+  redirectToLogin();
+} else if (!res.ok) {
+  const err = await res.json();
+  throw new Error(err.message || 'Request failed');
+}`,
+              breakdown: [
+                'res.ok is true only for 200–299 status codes.',
+                '401 means you need to sign in; 403 means you lack permission.',
+                'Always handle errors explicitly so the UI gives helpful feedback.'
+              ],
+              takeaways: [
+                '2xx = Success, 4xx = Your request issue, 5xx = Server issue.',
+                '404 means the resource does not exist.',
+                '429 tells clients to slow down and retry later.'
+              ],
+              quiz: {
+                q: 'An API returns status 401. What does that usually mean?',
+                options: [
+                  'Authentication is required or your token is invalid',
+                  'Everything succeeded with no content',
+                  'The database server ran out of disk space'
+                ],
+                correct: 0,
+                feedback: 'Right! 401 means the server does not know who you are yet (missing or invalid credentials).'
+              }
+            },
+            {
+              title: 'Headers, Query Params & Auth',
+              minutes: 3,
+              explain: {
+                beginner: 'Besides the URL and body, requests carry extra info in two places: query params (?page=2&sort=new) help filter what you ask for, and headers carry metadata like your login token.',
+                intermediate: 'Use query parameters for filtering, sorting, and pagination while keeping resource paths clean. Send credentials via the Authorization: Bearer <token> header rather than query strings so they are not logged in URLs.',
+                advanced: 'Support CORS headers properly for browsers, ETag/If-None-Match for conditional caching, and short-lived JWTs or opaque tokens paired with refresh rotation.'
+              },
+              analogy: 'Headers are the writing on the outside of an envelope (stamp, sender, VIP pass); the body is the letter inside.',
+              diagram: {
+                type: 'layers',
+                title: 'Anatomy of an API request',
+                steps: [
+                  { label: 'Method + URL', desc: 'GET /api/orders?status=shipped' },
+                  { label: 'Headers', desc: 'Authorization: Bearer eyJ..., Accept: application/json' },
+                  { label: 'Query Params', desc: 'Optional filters, sorting, and page size.' },
+                  { label: 'JSON Body', desc: 'Data payload (used in POST, PUT, PATCH).' }
+                ]
+              },
+              codeTitle: 'Authenticated filtered request',
+              codeLang: 'javascript',
+              code: `const url = '/api/tasks?status=open&limit=10';
+const res = await fetch(url, {
+  headers: {
+    'Authorization': 'Bearer YOUR_TOKEN',
+    'Accept': 'application/json'
+  }
+});`,
+              breakdown: [
+                'Query params after ? filter results without changing the resource path.',
+                'Authorization header proves who is making the request.',
+                'Never put passwords or secret keys directly in the URL.'
+              ],
+              takeaways: [
+                'Query params are great for search, filters, and pagination.',
+                'Headers hold metadata like tokens and content types.',
+                'Never expose secrets inside query strings or client-side logs.'
+              ],
+              quiz: {
+                q: 'Where is the safest place to send an API Bearer token?',
+                options: [
+                  'Inside the Authorization HTTP header',
+                  'At the end of the URL as ?token=123',
+                  'Inside the page title'
+                ],
+                correct: 0,
+                feedback: 'Correct! Headers keep tokens out of browser history and server URL access logs.'
+              }
+            },
+            {
+              title: 'Pagination & Rate Limiting',
+              minutes: 3,
+              explain: {
+                beginner: 'If a store has 1 million products, sending all of them in one reply would freeze your phone. Pagination splits results into small pages, and rate limiting stops any single user from overloading the server.',
+                intermediate: 'Offset pagination (?page=3&limit=20) is easy to build, while cursor pagination (?after=cursor_xyz) stays fast and consistent when rows are inserted mid-scroll. Return X-RateLimit-* headers so clients can back off cleanly.',
+                advanced: 'Combine token-bucket or sliding-window rate limiters at the API gateway with Retry-After headers and exponential backoff with jitter on clients to prevent thundering herds.'
+              },
+              analogy: 'Pagination is flipping through chapters of a book instead of printing a 10,000-page scroll. Rate limiting is a bouncer letting 10 people in per minute.',
+              diagram: {
+                type: 'flow',
+                title: 'Safe, scalable API responses',
+                steps: [
+                  { label: 'Request Page 1', desc: 'GET /items?limit=20' },
+                  { label: 'Rate Check', desc: 'Verify client is under its quota.' },
+                  { label: 'Slice Results', desc: 'Return 20 items + next_cursor token.' },
+                  { label: 'Next Page', desc: 'Client requests ?after=next_cursor.' }
+                ]
+              },
+              codeTitle: 'Cursor-paginated response shape',
+              codeLang: 'json',
+              code: `{
+  "data": [
+    { "id": 101, "name": "Mechanical Keyboard" },
+    { "id": 102, "name": "USB-C Hub" }
+  ],
+  "next_cursor": "eyJpZCI6MTAyfQ==",
+  "has_more": true
+}`,
+              breakdown: [
+                'data holds only the current small batch of records.',
+                'next_cursor points cleanly to where the next page should start.',
+                'has_more tells the UI whether to show a "Load more" button.'
+              ],
+              takeaways: [
+                'Always paginate list endpoints to keep responses fast.',
+                'Cursor pagination avoids duplicate/skipped rows during live updates.',
+                'Respect 429 responses using backoff delays.'
+              ],
+              quiz: {
+                q: 'Why is cursor pagination often preferred over page/offset pagination for infinite feeds?',
+                options: [
+                  'It stays fast on huge tables and avoids skipped/duplicate items when new data arrives',
+                  'It returns all rows in one huge request',
+                  'It does not require a database'
+                ],
+                correct: 0,
+                feedback: 'Exactly right! Cursors anchor to a specific record rather than a shifting row count.'
+              }
+            }
+          ]
+        },
+        {
+          id: 'git',
+          keywords: ['git', 'branch', 'merge', 'rebase', 'commit', 'github', 'pull request', 'pr'],
+          title: 'Git Branching',
+          subtitle: 'Safely experiment, collaborate, and never lose working code.',
+          lessons: [
+            {
+              title: 'Commits as Save Points',
+              minutes: 3,
+              explain: {
+                beginner: 'Git is like a time machine for your code. Each commit is a save point with a short message describing what changed, so you can always look back or undo a mistake.',
+                intermediate: 'Every commit stores a pointer to a complete tree snapshot, metadata, author, and parent commit hash (SHA-1/SHA-256). Changes flow from Working Directory → Staging Area → Repository.',
+                advanced: 'Because commits form an immutable DAG (Directed Acyclic Graph), rewriting history always creates new commit hashes rather than mutating existing objects.'
+              },
+              analogy: 'Like saving your progress in a video game right before a tricky boss fight — if it goes wrong, you reload cleanly.',
+              diagram: {
+                type: 'flow',
+                title: 'The three areas of Git',
+                steps: [
+                  { label: 'Working Folder', desc: 'Files you are actively editing right now.' },
+                  { label: 'Staging (git add)', desc: 'Changes you choose to include in the next save.' },
+                  { label: 'Commit', desc: 'Permanent snapshot saved locally with a message.' },
+                  { label: 'Remote (push)', desc: 'Synced copy on GitHub/GitLab for your team.' }
+                ]
+              },
+              codeTitle: 'Making a clean commit',
+              codeLang: 'bash',
+              code: `# See what you changed
+git status
+
+# Stage specific files
+git add src/login.js
+
+# Save a snapshot with a clear message
+git commit -m "Add password visibility toggle"`,
+              breakdown: [
+                'git status is safe to run anytime to check your state.',
+                'git add lets you pick exactly which edits belong in this commit.',
+                'Write short commit messages explaining what/why you changed it.'
+              ],
+              takeaways: [
+                'Make small, focused commits that tell a clear story.',
+                'You can stage only part of your work before committing.',
+                'Commits live locally until you run git push.'
+              ],
+              quiz: {
+                q: 'Which command moves your edited file into the staging area before committing?',
+                options: [
+                  'git add <file>',
+                  'git push origin main',
+                  'git merge'
+                ],
+                correct: 0,
+                feedback: 'Correct! git add stages your changes so they are included in the next git commit.'
+              }
+            },
+            {
+              title: 'Creating & Switching Branches',
+              minutes: 3,
+              explain: {
+                beginner: 'A branch is a safe parallel copy of your project where you can build a new feature or fix a bug without touching the stable main code.',
+                intermediate: 'In Git, a branch is not a folder copy — it is just a tiny 41-byte movable pointer to a commit hash. Creating and switching branches is virtually instantaneous.',
+                advanced: 'HEAD points to the currently checked-out branch ref (or directly to a commit in detached HEAD state). New commits simply advance the active branch pointer.'
+              },
+              analogy: 'Imagine photocopying a draft essay to try a bold rewrite while keeping the original neatly pinned on your desk.',
+              diagram: {
+                type: 'branch',
+                title: 'Feature branch splitting from main',
+                steps: [
+                  { label: 'main (stable)', desc: 'Working code your users rely on.' },
+                  { label: 'Branch off', desc: 'git switch -c feat/search starts a safe lane.' },
+                  { label: 'Feature commits', desc: 'Experiment and commit freely on feat/search.' },
+                  { label: 'Ready to merge', desc: 'Merge back into main when tests pass.' }
+                ]
+              },
+              codeTitle: 'Create and work on a feature branch',
+              codeLang: 'bash',
+              code: `# Create and switch to a new branch
+git switch -c feat/dark-mode
+
+# Check all branches (* marks the active one)
+git branch
+
+# Switch back to main anytime
+git switch main`,
+              breakdown: [
+                'git switch -c creates a new branch and moves onto it in one step.',
+                'Commits you make now advance only feat/dark-mode, leaving main untouched.',
+                'Always start new branches from an up-to-date main branch.'
+              ],
+              takeaways: [
+                'Never experiment directly on main when working on a feature.',
+                'Branches are lightweight pointers — create them freely.',
+                'Use descriptive names like feat/login or fix/header-bug.'
+              ],
+              quiz: {
+                q: 'Which command creates a new branch called "fix/typo" AND switches to it?',
+                options: [
+                  'git switch -c fix/typo',
+                  'git commit -m fix/typo',
+                  'git status fix/typo'
+                ],
+                correct: 0,
+                feedback: 'Spot on! The -c flag tells git switch to create the branch first.'
+              }
+            },
+            {
+              title: 'Merging Branches Back',
+              minutes: 3,
+              explain: {
+                beginner: 'Once your feature works and looks good, merging brings all the commits from your feature branch back into main so everyone gets the update.',
+                intermediate: 'If main has not moved, Git performs a fast-forward merge by simply sliding the pointer ahead. If both branches diverged, Git creates a merge commit with two parents.',
+                advanced: 'Git uses a three-way merge algorithm comparing the common ancestor (merge-base) against both branch tips to combine changes automatically.'
+              },
+              analogy: 'Like merging two lanes on a highway back into one smooth road after construction ends.',
+              diagram: {
+                type: 'branch',
+                title: 'Combining feature work into main',
+                steps: [
+                  { label: 'Switch to main', desc: 'Always stand on the branch receiving changes.' },
+                  { label: 'Pull latest', desc: 'Get any updates teammates pushed to main.' },
+                  { label: 'git merge', desc: 'Brings feat/dark-mode commits into main.' },
+                  { label: 'Clean up', desc: 'Delete the merged feature branch pointer.' }
+                ]
+              },
+              codeTitle: 'Merge a completed feature',
+              codeLang: 'bash',
+              code: `git switch main
+git pull origin main
+git merge feat/dark-mode
+
+# Optional: remove the local feature branch
+git branch -d feat/dark-mode`,
+              breakdown: [
+                'Switch to main first — merge pulls the other branch INTO where you are.',
+                'git branch -d safely deletes a branch only after it is merged.',
+                'On GitHub/GitLab, Pull Requests run this merge after code review.'
+              ],
+              takeaways: [
+                'Stand on the target branch (main) when running git merge.',
+                'Pull latest changes before merging to catch surprises early.',
+                'Delete old merged branches to keep the repo tidy.'
+              ],
+              quiz: {
+                q: 'You want to merge "feat/cart" into "main". Which branch should you switch to FIRST?',
+                options: [
+                  'main',
+                  'feat/cart',
+                  'It doesn’t matter at all'
+                ],
+                correct: 0,
+                feedback: 'Right! Always switch to the receiving branch (main), then run git merge feat/cart.'
+              }
+            },
+            {
+              title: 'Resolving Merge Conflicts',
+              minutes: 4,
+              explain: {
+                beginner: 'A merge conflict simply means two branches edited the exact same line differently, and Git is politely asking you to pick which version to keep. Nothing is broken!',
+                intermediate: 'Git inserts conflict markers (<<<<<<<, =======, >>>>>>>) into the affected file. You edit the file to the final desired code, remove the markers, stage it, and complete the merge commit.',
+                advanced: 'Use git merge --abort to bail out safely, or enable git rerere (reuse recorded resolution) to remember conflict fixes across long-lived branches.'
+              },
+              analogy: 'Two co-authors edited the same sentence in a book: you read both versions, write the best one, and move on.',
+              diagram: {
+                type: 'flow',
+                title: 'Calm 4-step conflict fix',
+                steps: [
+                  { label: 'Spot Markers', desc: 'Open conflicted files shown by git status.' },
+                  { label: 'Choose Code', desc: 'Keep yours, theirs, or combine both cleanly.' },
+                  { label: 'Remove Markers', desc: 'Delete <<<<<<<, =======, and >>>>>>> lines.' },
+                  { label: 'Add & Commit', desc: 'Run git add and git commit to finish merging.' }
+                ]
+              },
+              codeTitle: 'What a conflict looks like',
+              codeLang: 'text',
+              code: `<<<<<<< HEAD (main)
+const greeting = "Welcome back!";
+=======
+const greeting = "Hello, friend!";
+>>>>>>> feat/greeting`,
+              breakdown: [
+                'Top section (HEAD) is what was on your current branch.',
+                'Bottom section is what came from the branch you are merging.',
+                'Keep the final line you want, delete the markers, then stage and commit.'
+              ],
+              takeaways: [
+                'Conflicts are normal — not a sign that you broke Git.',
+                'Run git merge --abort anytime if you want to start over.',
+                'Keeping branches short-lived minimizes conflicts.'
+              ],
+              quiz: {
+                q: 'What should you do right after editing out conflict markers and saving the file?',
+                options: [
+                  'Run git add <file> and then git commit',
+                  'Delete the entire repository',
+                  'Leave the <<<<<<< markers inside the code'
+                ],
+                correct: 0,
+                feedback: 'Yes! Staging the resolved file tells Git the conflict is fixed, and committing finishes the merge.'
+              }
+            },
+            {
+              title: 'Rebase vs. Merge',
+              minutes: 4,
+              explain: {
+                beginner: 'Merge combines two branches and keeps both paths visible. Rebase replays your branch’s commits neatly on top of the latest main so the history reads like a straight line.',
+                intermediate: 'Rebasing creates a clean linear history and avoids noisy "Merge branch main" commits. The golden rule: never rebase a branch that other teammates are actively pushing to.',
+                advanced: 'Interactive rebase (git rebase -i) lets you squash, reword, reorder, or drop commits before opening a PR. If you must update a pushed rebased branch, prefer --force-with-lease.'
+              },
+              analogy: 'Merge ties two timelines together with a knot. Rebase picks up your sticky notes and sticks them at the very end of the updated whiteboard.',
+              diagram: {
+                type: 'branch',
+                title: 'Replaying commits onto latest main',
+                steps: [
+                  { label: 'Old base', desc: 'Your branch started from an older main commit.' },
+                  { label: 'New main', desc: 'Teammates merged new work onto main.' },
+                  { label: 'git rebase main', desc: 'Replays your commits cleanly on the tip.' },
+                  { label: 'Straight history', desc: 'Easy to read and ready for fast-forward merge.' }
+                ]
+              },
+              codeTitle: 'Updating a personal feature branch',
+              codeLang: 'bash',
+              code: `git switch feat/profile
+git fetch origin
+git rebase origin/main
+
+# Safe push after rebasing YOUR OWN branch
+git push --force-with-lease`,
+              breakdown: [
+                'git rebase replays your local commits on top of the latest main.',
+                'Never rebase shared branches like main or develop.',
+                '--force-with-lease protects against accidentally overwriting someone else’s push.'
+              ],
+              takeaways: [
+                'Use rebase to tidy your own feature branch before a PR.',
+                'Use merge when integrating completed features into main.',
+                'Golden rule: do not rebase public/shared history.'
+              ],
+              quiz: {
+                q: 'What is the golden rule of git rebase?',
+                options: [
+                  'Never rebase commits on a shared/public branch others depend on',
+                  'Always run rebase inside the browser only',
+                  'Never use rebase on personal feature branches'
+                ],
+                correct: 0,
+                feedback: 'Exactly! Rebase rewrites commit hashes, so keep it to your own local/feature branches.'
+              }
+            }
+          ]
+        },
+        {
+          id: 'react-hooks',
+          keywords: ['react', 'hook', 'usestate', 'useeffect', 'component', 'jsx'],
+          title: 'React Hooks',
+          subtitle: 'Give simple JavaScript functions memory and superpowers.',
+          lessons: [
+            {
+              title: 'Why Hooks Exist',
+              minutes: 3,
+              explain: {
+                beginner: 'In React, your UI is built from functions called components. Normally, a function forgets everything once it finishes running. Hooks let those functions remember values (like a click count) and react to changes.',
+                intermediate: 'Hooks replaced verbose class components and fragile lifecycle methods with composable functions. Always call hooks at the top level of your component — never inside loops or if statements.',
+                advanced: 'React tracks hooks by call order in an internal linked list attached to each Fiber node. Conditional hook calls shift that index and corrupt state alignment across renders.'
+              },
+              analogy: 'Think of hooks like sticky notes attached to a function: even after the function finishes running, it can still read its notes next time.',
+              diagram: {
+                type: 'loop',
+                title: 'How state updates re-render UI',
+                steps: [
+                  { label: 'Render UI', desc: 'Component returns JSX using current state.' },
+                  { label: 'User Action', desc: 'User clicks a button or types text.' },
+                  { label: 'State Updates', desc: 'Setter function stores the new value.' },
+                  { label: 'Re-render', desc: 'React redraws just the updated parts.' }
+                ]
+              },
+              codeTitle: 'A tiny functional component with a hook',
+              codeLang: 'jsx',
+              code: `import { useState } from 'react';
+
+function LikeButton() {
+  const [likes, setLikes] = useState(0);
+  return (
+    <button onClick={() => setLikes(likes + 1)}>
+      Likes: {likes}
+    </button>
+  );
+}`,
+              breakdown: [
+                'useState(0) starts the memory slot at 0.',
+                'likes is the current value; setLikes is the function that updates it.',
+                'Calling setLikes tells React to re-render the button with the new number.'
+              ],
+              takeaways: [
+                'Hooks always start with the word "use" (useState, useEffect).',
+                'Only call hooks at the top level of React components or custom hooks.',
+                'Updating state triggers a fresh render automatically.'
+              ],
+              quiz: {
+                q: 'Which rule MUST you follow when calling React hooks?',
+                options: [
+                  'Always call them at the top level (never inside loops or conditionals)',
+                  'Call them only inside if statements',
+                  'Only call them once per website'
+                ],
+                correct: 0,
+                feedback: 'Right! React relies on the exact call order of hooks between renders.'
+              }
+            },
+            {
+              title: 'Managing State with useState',
+              minutes: 3,
+              explain: {
+                beginner: 'Whenever something on screen can change — a toggle switch, a form input, a shopping cart — put it in useState. Never modify the variable directly; always use the setter function.',
+                intermediate: 'Use functional updates (prev => prev + 1) when the next state depends on the previous state. Treat objects and arrays in state as immutable by creating new copies with spread syntax.',
+                advanced: 'React batches multiple state updates within event handlers and async boundaries (automatic batching in React 18+). Pass a lazy initializer function to useState(() => expensive()) so it runs only on mount.'
+              },
+              analogy: 'You cannot erase a whiteboard yourself and expect React to notice; you hand the new version to setState so React knows to repaint.',
+              diagram: {
+                type: 'flow',
+                title: 'Immutable state update',
+                steps: [
+                  { label: 'Current State', desc: 'items = ["Milk", "Eggs"]' },
+                  { label: 'Create Copy', desc: 'Build new array: [...items, "Bread"]' },
+                  { label: 'Call setItems', desc: 'React compares old vs new reference.' },
+                  { label: 'DOM Updated', desc: 'New item appears on screen cleanly.' }
+                ]
+              },
+              codeTitle: 'Safe counter & list update',
+              codeLang: 'jsx',
+              code: `const [count, setCount] = useState(0);
+const [items, setItems] = useState(['Milk']);
+
+// Functional update (always uses latest value)
+const increment = () => setCount(prev => prev + 1);
+
+// Immutable array append
+const addItem = (name) => setItems(prev => [...prev, name]);`,
+              breakdown: [
+                'prev => prev + 1 avoids stale values when multiple updates happen quickly.',
+                '[...prev, name] makes a brand-new array instead of calling .push().',
+                'React detects changes via reference equality (Object.is).'
+              ],
+              takeaways: [
+                'Always replace state immutably — never mutate arrays/objects in place.',
+                'Use functional updates when computing next state from previous state.',
+                'Derive values during render instead of duplicating state.'
+              ],
+              quiz: {
+                q: 'Why should you write setItems(prev => [...prev, newItem]) instead of items.push(newItem)?',
+                options: [
+                  'Because mutating the array keeps the same reference, so React won’t detect the change',
+                  'Because JavaScript arrays do not have a .push method',
+                  'Because spread syntax disables re-rendering'
+                ],
+                correct: 0,
+                feedback: 'Correct! React checks if the state reference changed to decide whether to re-render.'
+              }
+            },
+            {
+              title: 'Side Effects with useEffect',
+              minutes: 4,
+              explain: {
+                beginner: 'Sometimes a component needs to talk to the outside world — fetch data from an API, start a timer, or update the page title. useEffect lets you run that code after React paints the screen.',
+                intermediate: 'The dependency array controls when an effect re-runs: [] runs once on mount, [id] runs whenever id changes, and omitting it runs after every render. Return a cleanup function to cancel timers or listeners.',
+                advanced: 'Effects synchronize your component with external systems — they are not just "lifecycle callbacks". Always guard async fetches with an AbortController to avoid race conditions when dependencies change rapidly.'
+              },
+              analogy: 'Rendering is cooking the meal. useEffect is turning on the kitchen fan or calling the delivery driver right after.',
+              diagram: {
+                type: 'loop',
+                title: 'Effect lifecycle with cleanup',
+                steps: [
+                  { label: 'Mount / Render', desc: 'React updates the visible UI first.' },
+                  { label: 'Run Effect', desc: 'Fetch data or subscribe to an event.' },
+                  { label: 'Cleanup', desc: 'Cancel old timer/request before re-running.' },
+                  { label: 'Re-run on Dep', desc: 'Runs again only if a dependency changed.' }
+                ]
+              },
+              codeTitle: 'Fetching data safely in useEffect',
+              codeLang: 'jsx',
+              code: `useEffect(() => {
+  const controller = new AbortController();
+
+  fetch(\`/api/users/\${userId}\`, { signal: controller.signal })
+    .then(res => res.json())
+    .then(setUser)
+    .catch(() => {});
+
+  return () => controller.abort();
+}, [userId]);`,
+              breakdown: [
+                '[userId] means this effect runs only when userId changes.',
+                'Returning () => controller.abort() cancels stale requests automatically.',
+                'Avoid putting unrelated effects inside one giant useEffect.'
+              ],
+              takeaways: [
+                'Always keep the dependency array honest about values used inside.',
+                'Clean up subscriptions, timers, and listeners to prevent memory leaks.',
+                'If you can compute it during render, you do not need useEffect.'
+              ],
+              quiz: {
+                q: 'What does an empty dependency array [] mean in useEffect(() => { ... }, [])?',
+                options: [
+                  'Run the effect once after the component first appears (mounts)',
+                  'Run the effect on every single keystroke',
+                  'Never run the effect at all'
+                ],
+                correct: 0,
+                feedback: 'Right! An empty dependency array tells React the effect depends on no reactive values, so it runs only once on mount.'
+              }
+            }
+          ]
+        },
+        {
+          id: 'sql-indexing',
+          keywords: ['sql', 'index', 'database', 'btree', 'b-tree', 'query', 'postgres', 'mysql'],
+          title: 'SQL Indexing',
+          subtitle: 'Make slow database queries 100× faster with smart shortcuts.',
+          lessons: [
+            {
+              title: 'Full Table Scan vs. Index',
+              minutes: 3,
+              explain: {
+                beginner: 'Without an index, finding one email in a table of 10 million users forces the database to read every single row from top to bottom. An index is a sorted lookup guide that lets it jump straight to the answer.',
+                intermediate: 'A full sequential scan checks every heap page (O(N)). A B-Tree index lets the planner locate matching row pointers in logarithmic time (O(log N)), turning seconds-long queries into sub-millisecond reads.',
+                advanced: 'Sequential scans can still beat index scans when selecting a large fraction of the table (>10–20%) because random I/O for heap fetches outweighs reading contiguous disk pages.'
+              },
+              analogy: 'Finding a topic in a 1,000-page textbook by flipping every page vs. checking the index at the back and jumping straight to page 412.',
+              diagram: {
+                type: 'tree',
+                title: 'B-Tree jump vs. reading every row',
+                steps: [
+                  { label: 'Root Node', desc: 'Splits emails alphabetically (A–M vs N–Z).' },
+                  { label: 'Branch Node', desc: 'Narrows down to the exact sub-range (R–T).' },
+                  { label: 'Leaf Pointer', desc: 'Points directly to row #8,412 on disk.' },
+                  { label: 'Instant Read', desc: 'Only 3–4 lookups instead of 10,000,000!' }
+                ]
+              },
+              codeTitle: 'Adding an index on email',
+              codeLang: 'sql',
+              code: `-- Speed up lookups by email
+CREATE INDEX idx_users_email ON users (email);
+
+-- Now this query jumps straight to the match
+SELECT id, name FROM users WHERE email = 'sam@example.com';`,
+              breakdown: [
+                'CREATE INDEX builds a sorted B-Tree structure on the email column.',
+                'Primary keys and UNIQUE constraints are indexed automatically.',
+                'No changes needed in your application queries to benefit.'
+              ],
+              takeaways: [
+                'Index columns you frequently filter (WHERE) or join (ON).',
+                'A lookup on 10 million rows takes just ~3–4 tree hops with a B-Tree.',
+                'Check query plans before guessing which index to add.'
+              ],
+              quiz: {
+                q: 'What does a database do without an index when running WHERE email = "a@b.com"?',
+                options: [
+                  'Performs a full table scan, checking every row one by one',
+                  'Deletes half the table automatically',
+                  'Refuses to run the SELECT query'
+                ],
+                correct: 0,
+                feedback: 'Correct! Without an index, the database has to inspect rows sequentially to find matches.'
+              }
+            },
+            {
+              title: 'Composite Indexes & Column Order',
+              minutes: 3,
+              explain: {
+                beginner: 'You can index two or more columns together — like last name AND first name. Just remember: the order matters! Think of a phonebook sorted by last name first.',
+                intermediate: 'A composite index on (tenant_id, created_at) accelerates queries filtering on tenant_id alone OR on both (tenant_id AND created_at), but usually NOT created_at alone (leftmost prefix rule).',
+                advanced: 'Follow the ESR rule when ordering composite columns: Equality predicates first, Sort (ORDER BY) columns next, and Range predicates (>, <, BETWEEN) last. Add INCLUDE columns for covering index-only scans.'
+              },
+              analogy: 'A phone book is sorted by (Last Name, First Name). It makes finding "Patel, Maya" instant, but finding everyone named "Maya" across all last names is still slow.',
+              diagram: {
+                type: 'layers',
+                title: 'Leftmost prefix rule',
+                steps: [
+                  { label: '(a, b, c) Index', desc: 'Sorted by a first, then b, then c.' },
+                  { label: 'WHERE a = ?', desc: 'Fast! Uses leftmost column.' },
+                  { label: 'WHERE a = ? AND b = ?', desc: 'Fast! Uses first two columns.' },
+                  { label: 'WHERE b = ?', desc: 'Slow! Skipped the leftmost column (a).' }
+                ]
+              },
+              codeTitle: 'Creating a composite index',
+              codeLang: 'sql',
+              code: `-- Great for tenant dashboards sorted by newest
+CREATE INDEX idx_orders_tenant_date
+ON orders (tenant_id, created_at DESC);
+
+-- Uses the index efficiently:
+SELECT * FROM orders
+WHERE tenant_id = 42
+ORDER BY created_at DESC
+LIMIT 20;`,
+              breakdown: [
+                'tenant_id goes first because it is an exact equality match (=).',
+                'created_at DESC goes second so results are already sorted.',
+                'LIMIT 20 stops reading almost immediately.'
+              ],
+              takeaways: [
+                'Put equality (=) columns before range (>, <) columns.',
+                'A single (a, b) index already covers queries on just (a).',
+                'Order matters because B-Trees sort left to right.'
+              ],
+              quiz: {
+                q: 'Given an index on (country, city), which query uses it most effectively?',
+                options: [
+                  'WHERE country = "India" AND city = "Pune"',
+                  'WHERE city = "Pune" only',
+                  'Neither query can use it'
+                ],
+                correct: 0,
+                feedback: 'Right! Following the leftmost prefix rule, starting with country matches how the index is sorted.'
+              }
+            },
+            {
+              title: 'Trade-offs & EXPLAIN',
+              minutes: 3,
+              explain: {
+                beginner: 'If indexes make reading faster, why not index every column? Because every time you insert or update a row, the database also has to update every index — making writes slower and using extra disk space.',
+                intermediate: 'Use EXPLAIN (or EXPLAIN ANALYZE in Postgres) to verify whether the database actually uses your index. Drop unused indexes on high-write tables to cut write amplification and bloat.',
+                advanced: 'Monitor pg_stat_user_indexes for zero-scan indexes. Consider partial indexes (WHERE status = "active") or GIN indexes for JSONB/full-text workloads to keep index footprints small.'
+              },
+              analogy: 'Every extra bookmark and index tab you add to a notebook makes looking up old notes faster, but writing a brand-new note takes longer.',
+              diagram: {
+                type: 'balancer',
+                title: 'Balancing reads vs. writes',
+                steps: [
+                  { label: 'Write (INSERT)', desc: 'Must update the table AND every index.' },
+                  { label: 'Disk Space', desc: 'Indexes consume extra RAM and storage.' },
+                  { label: 'Read (SELECT)', desc: 'Gets dramatically faster with the right index.' },
+                  { label: 'EXPLAIN Check', desc: 'Proves the index is actually being used.' }
+                ]
+              },
+              codeTitle: 'Verify with EXPLAIN ANALYZE',
+              codeLang: 'sql',
+              code: `EXPLAIN ANALYZE
+SELECT id, name FROM users WHERE email = 'sam@example.com';
+
+-- Look for: "Index Scan using idx_users_email"
+-- Instead of: "Seq Scan on users"`,
+              breakdown: [
+                'EXPLAIN ANALYZE actually runs the query and prints timing.',
+                'Index Scan = fast jump; Seq Scan = reading every row.',
+                'Never add blind indexes without measuring your actual queries.'
+              ],
+              takeaways: [
+                'Indexes speed up reads but slow down inserts/updates.',
+                'Always confirm index usage with EXPLAIN / EXPLAIN ANALYZE.',
+                'Remove unused indexes to save memory and write speed.'
+              ],
+              quiz: {
+                q: 'What is the main downside of adding too many indexes to a table?',
+                options: [
+                  'Slower INSERT/UPDATE/DELETE writes and extra storage/memory usage',
+                  'SELECT queries stop returning accurate data',
+                  'You cannot add primary keys anymore'
+                ],
+                correct: 0,
+                feedback: 'Spot on! Every write must keep all indexes updated, creating overhead.'
+              }
+            }
+          ]
+        },
+        {
+          id: 'kubernetes',
+          keywords: ['kubernetes', 'k8s', 'pod', 'deployment', 'service', 'cluster'],
+          title: 'Kubernetes Basics',
+          subtitle: 'Automatically run, heal, and scale containers across servers.',
+          lessons: [
+            {
+              title: 'Clusters, Nodes & Pods',
+              minutes: 3,
+              explain: {
+                beginner: 'Running 2 containers on one laptop is easy. Running 200 across 10 servers is hard! Kubernetes is the smart manager that watches your servers (Nodes) and runs your apps inside small groups called Pods.',
+                intermediate: 'A Cluster consists of a Control Plane (API server, scheduler, controller manager, etcd) and Worker Nodes running kubelet + container runtime. A Pod is the smallest deployable unit wrapping 1+ tightly coupled containers.',
+                advanced: 'Containers inside the same Pod share network namespace (localhost) and IPC, and can mount shared emptyDir volumes. Pods are ephemeral by design and never rescheduled directly when lost.'
+              },
+              analogy: 'Think of a ship captain (Control Plane) organizing cargo ships (Nodes) carrying standardized boxes (Pods).',
+              diagram: {
+                type: 'balancer',
+                title: 'Inside a Kubernetes cluster',
+                steps: [
+                  { label: 'Control Plane', desc: 'The brain that decides where apps run.' },
+                  { label: 'Worker Node 1', desc: 'A server running Pods A & B.' },
+                  { label: 'Worker Node 2', desc: 'A server running Pods C & D.' },
+                  { label: 'Pod', desc: 'Smallest unit holding your running container.' }
+                ]
+              },
+              codeTitle: 'Check your cluster state',
+              codeLang: 'bash',
+              code: `# See all servers (nodes) in your cluster
+kubectl get nodes
+
+# See running pods
+kubectl get pods -A`,
+              breakdown: [
+                'kubectl is the CLI tool used to talk to the Kubernetes API server.',
+                'Nodes are the actual virtual or physical machines doing the work.',
+                'Pods are ephemeral — Kubernetes replaces them automatically if they crash.'
+              ],
+              takeaways: [
+                'Control Plane = brain; Worker Nodes = muscle; Pods = your app.',
+                'Usually one Pod runs one container.',
+                'Never treat an individual Pod as permanent.'
+              ],
+              quiz: {
+                q: 'What is the smallest deployable unit in Kubernetes?',
+                options: [
+                  'A Pod',
+                  'A Cluster',
+                  'A Dockerfile'
+                ],
+                correct: 0,
+                feedback: 'Right! Pods wrap one or more containers and are the smallest unit Kubernetes schedules.'
+              }
+            },
+            {
+              title: 'Deployments & Self-Healing',
+              minutes: 3,
+              explain: {
+                beginner: 'Instead of babysitting individual Pods, you tell a Deployment: "Keep 3 copies of my app running." If one crashes or a server dies, Kubernetes instantly starts a fresh replacement.',
+                intermediate: 'Deployments manage ReplicaSets declaratively. You describe desired state in YAML, and controllers continuously reconcile actual state to match — enabling zero-downtime rolling updates and instant rollbacks.',
+                advanced: 'Configure readinessProbe and livenessProbe along with maxSurge/maxUnavailable strategies so traffic never routes to unready pods and rollouts pause automatically on failures.'
+              },
+              analogy: 'Like a thermostat: you set the desired temperature to 72°F (3 replicas), and the system automatically turns on heat or AC to keep it there.',
+              diagram: {
+                type: 'loop',
+                title: 'Desired state reconciliation loop',
+                steps: [
+                  { label: 'Desired: 3 Pods', desc: 'You apply deployment.yaml with replicas: 3.' },
+                  { label: '1 Pod Crashes', desc: 'Actual state drops to 2 running Pods.' },
+                  { label: 'Controller Acts', desc: 'Schedules a brand-new 3rd Pod automatically.' },
+                  { label: 'Healthy Again', desc: 'Actual state matches desired state (3/3).' }
+                ]
+              },
+              codeTitle: 'A simple Deployment YAML',
+              codeLang: 'yaml',
+              code: `apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27`,
+              breakdown: [
+                'replicas: 3 guarantees three identical Pods stay alive.',
+                'selector connects the Deployment to Pods carrying label app: web.',
+                'Run kubectl apply -f deployment.yaml to launch or update it.'
+              ],
+              takeaways: [
+                'You declare what you want; Kubernetes handles how to maintain it.',
+                'Deployments give you self-healing, scaling, and easy rollbacks.',
+                'Updating the image tag triggers a smooth rolling update.'
+              ],
+              quiz: {
+                q: 'If a Deployment has replicas: 3 and one Pod crashes, what happens?',
+                options: [
+                  'Kubernetes automatically starts a replacement Pod to keep 3 running',
+                  'The entire cluster shuts down permanently',
+                  'You have to manually SSH in and restart it'
+                ],
+                correct: 0,
+                feedback: 'Exactly! That self-healing reconciliation loop is one of Kubernetes’ biggest superpowers.'
+              }
+            },
+            {
+              title: 'Services & Stable Networking',
+              minutes: 3,
+              explain: {
+                beginner: 'Because Pods come and go, their IP addresses change all the time. A Kubernetes Service gives a group of Pods one permanent front-door address and splits traffic evenly among them.',
+                intermediate: 'Services select healthy Pods via label selectors and provide a stable virtual IP (ClusterIP) and DNS name. NodePort and LoadBalancer expose Services outside the cluster.',
+                advanced: 'kube-proxy (iptables/IPVS) or eBPF dataplanes (e.g. Cilium) translate Service VIP traffic to active EndpointSlice targets while respecting readiness probes.'
+              },
+              analogy: 'A Service is like a company’s main phone number: employees may switch desks or leave, but customers still dial the exact same number.',
+              diagram: {
+                type: 'balancer',
+                title: 'Stable Service routing to changing Pods',
+                steps: [
+                  { label: 'Service (DNS)', desc: 'Permanent address: http://web-svc.' },
+                  { label: 'Pod 1 (healthy)', desc: 'Receives 1/3 of incoming requests.' },
+                  { label: 'Pod 2 (healthy)', desc: 'Receives 1/3 of incoming requests.' },
+                  { label: 'Pod 3 (replaced)', desc: 'New IP is automatically discovered.' }
+                ]
+              },
+              codeTitle: 'Exposing your Deployment with a Service',
+              codeLang: 'yaml',
+              code: `apiVersion: v1
+kind: Service
+metadata:
+  name: web-svc
+spec:
+  selector:
+    app: web
+  ports:
+    - port: 80
+      targetPort: 80`,
+              breakdown: [
+                'selector: app: web automatically finds all Pods with that label.',
+                'Other apps in the cluster simply call http://web-svc.',
+                'Dead or unready Pods are automatically removed from rotation.'
+              ],
+              takeaways: [
+                'Never hardcode Pod IP addresses — always call a Service name.',
+                'Services automatically load balance across matching Pods.',
+                'Label selectors glue Deployments and Services together.'
+              ],
+              quiz: {
+                q: 'Why do we put a Service in front of a Deployment’s Pods?',
+                options: [
+                  'Because Pod IPs change when Pods restart; a Service gives one stable address',
+                  'Because Services replace Docker images',
+                  'To limit the cluster to only one Pod'
+                ],
+                correct: 0,
+                feedback: 'Correct! Services give ephemeral Pods a reliable, permanent network identity.'
+              }
+            }
+          ]
+        },
+        {
+          id: 'load-balancing',
+          keywords: ['load balanc', 'nginx', 'traffic', 'proxy', 'scale', 'system design'],
+          title: 'Load Balancing',
+          subtitle: 'Keep websites fast and online by sharing traffic across servers.',
+          lessons: [
+            {
+              title: 'Why One Server Isn’t Enough',
+              minutes: 3,
+              explain: {
+                beginner: 'If 10,000 people visit a website run on one computer at the same time, it slows down or crashes. A load balancer stands at the front door and hands each visitor to a different server so no single machine gets overwhelmed.',
+                intermediate: 'Load balancers enable horizontal scaling (adding more identical servers) and eliminate single points of failure at the application tier. Common implementations include Nginx, HAProxy, AWS ALB, and Envoy.',
+                advanced: 'Modern architectures layer DNS/Anycast at the edge, L4 NAT/DSR load balancers for high PPS throughput, and L7 reverse proxies for TLS termination, path routing, and canary traffic splitting.'
+              },
+              analogy: 'Think of a busy grocery store: instead of one cashier with a 50-person line, a host directs shoppers evenly across 8 open checkout lanes.',
+              diagram: {
+                type: 'balancer',
+                title: 'Sharing incoming traffic evenly',
+                steps: [
+                  { label: 'Load Balancer', desc: 'Single public entry point for all users.' },
+                  { label: 'App Server A', desc: 'Handles 1/3 of requests smoothly.' },
+                  { label: 'App Server B', desc: 'Handles 1/3 of requests smoothly.' },
+                  { label: 'App Server C', desc: 'Handles 1/3 of requests smoothly.' }
+                ]
+              },
+              codeTitle: 'Basic Nginx load balancer config',
+              codeLang: 'nginx',
+              code: `upstream app_servers {
+  server 10.0.0.1:3000;
+  server 10.0.0.2:3000;
+  server 10.0.0.3:3000;
+}
+
+server {
+  listen 80;
+  location / {
+    proxy_pass http://app_servers;
+  }
+}`,
+              breakdown: [
+                'upstream lists the pool of identical backend servers.',
+                'proxy_pass forwards each request to one healthy backend.',
+                'By default, Nginx rotates through servers in Round Robin order.'
+              ],
+              takeaways: [
+                'Load balancers let you scale out horizontally by adding servers.',
+                'Users only ever see one domain/IP address.',
+                'Stateless app servers are much easier to load balance.'
+              ],
+              quiz: {
+                q: 'What is the main job of a load balancer?',
+                options: [
+                  'Distribute incoming requests evenly across multiple healthy servers',
+                  'Store permanent database backups on user phones',
+                  'Compile JavaScript into CSS'
+                ],
+                correct: 0,
+                feedback: 'Right! Spreading the load prevents bottlenecks and improves reliability.'
+              }
+            },
+            {
+              title: 'Routing Algorithms',
+              minutes: 3,
+              explain: {
+                beginner: 'How does the load balancer decide which server gets the next visitor? It uses simple rules: taking turns (Round Robin), picking the least busy server (Least Connections), or keeping returning users on the same server (IP Hash).',
+                intermediate: 'Choose Round Robin for uniform requests on identical hardware, Weighted Round Robin for mixed server sizes, and Least Connections for long-lived or uneven requests like WebSockets or heavy reports.',
+                advanced: 'Power of Two Random Choices (P2C) avoids herd effects in distributed Envoy clusters by sampling two random backends and picking the one with fewer active requests.'
+              },
+              analogy: 'Round Robin is dealing cards one by one around a table. Least Connections is sending the next customer to whichever cashier currently has the shortest line.',
+              diagram: {
+                type: 'layers',
+                title: 'Popular routing strategies',
+                steps: [
+                  { label: 'Round Robin', desc: 'A → B → C → A → B → C (simple turn-taking).' },
+                  { label: 'Least Connections', desc: 'Routes to whichever server has fewest active users.' },
+                  { label: 'Weighted', desc: 'Bigger servers receive a higher share of traffic.' },
+                  { label: 'IP Hash', desc: 'Same user tends to hit the same backend.' }
+                ]
+              },
+              codeTitle: 'Switching Nginx to least_conn',
+              codeLang: 'nginx',
+              code: `upstream api_pool {
+  least_conn;
+  server api-1.internal:8080 weight=3;
+  server api-2.internal:8080 weight=1;
+}`,
+              breakdown: [
+                'least_conn favors servers with the fewest open connections.',
+                'weight=3 tells Nginx api-1 can handle 3× the load of api-2.',
+                'Great when some requests finish quickly and others take seconds.'
+              ],
+              takeaways: [
+                'Round Robin works well when all requests take roughly equal time.',
+                'Least Connections shines for slow or variable-length requests.',
+                'Weights let stronger machines take proportionally more traffic.'
+              ],
+              quiz: {
+                q: 'Which algorithm is best when some API requests take 50ms and others take 10 seconds?',
+                options: [
+                  'Least Connections',
+                  'Sending everything to Server 1 always',
+                  'Alphabetical URL sorting'
+                ],
+                correct: 0,
+                feedback: 'Yes! Least Connections avoids piling slow requests onto an already busy server.'
+              }
+            },
+            {
+              title: 'Health Checks & Failover',
+              minutes: 3,
+              explain: {
+                beginner: 'What if Server B suddenly crashes? A smart load balancer regularly knocks on each server’s door ("Are you okay?"). If one stops answering, it stops sending users there until it recovers.',
+                intermediate: 'Active health checks periodically hit an endpoint like GET /healthz. Passive health checks monitor live request failures (5xx/timeouts) and temporarily eject unhealthy backends.',
+                advanced: 'Expose separate /livez (process alive) and /readyz (dependencies reachable) endpoints so load balancers drain traffic gracefully during deployments without dropping in-flight requests.'
+              },
+              analogy: 'Like a restaurant host noticing a waiter dropped a tray and temporarily seating new guests in other sections until the mess is cleared.',
+              diagram: {
+                type: 'flow',
+                title: 'Automatic failover in action',
+                steps: [
+                  { label: 'GET /healthz', desc: 'Load balancer pings every server every 5s.' },
+                  { label: 'Server B Fails', desc: 'Times out or returns 500 three times.' },
+                  { label: 'Eject Server B', desc: 'Traffic reroutes cleanly to A & C.' },
+                  { label: 'Auto Re-join', desc: 'Once B replies 200 OK again, traffic resumes.' }
+                ]
+              },
+              codeTitle: 'A tiny health check endpoint',
+              codeLang: 'javascript',
+              code: `app.get('/healthz', (req, res) => {
+  res.status(200).json({ status: 'ok', uptime: process.uptime() });
+});`,
+              breakdown: [
+                'Keep /healthz lightweight so checks run quickly without taxing the DB.',
+                'Return 200 when healthy and 503 when draining or broken.',
+                'Combine health checks with graceful shutdown hooks on deploys.'
+              ],
+              takeaways: [
+                'Health checks turn server crashes into invisible non-events for users.',
+                'Use /readyz to control traffic routing during startup and shutdown.',
+                'Avoid single points of failure — run load balancers in pairs too.'
+              ],
+              quiz: {
+                q: 'What does a load balancer do when a server fails its health checks?',
+                options: [
+                  'Temporarily stops sending traffic to it and routes users to healthy servers',
+                  'Shows a raw crash screen to all visitors',
+                  'Deletes the server’s code'
+                ],
+                correct: 0,
+                feedback: 'Correct! Automatic failover keeps the app online while the unhealthy server recovers or gets replaced.'
+              }
+            }
+          ]
+        },
+        {
+          id: 'async-await',
+          keywords: ['async', 'await', 'promise', 'event loop', 'javascript', 'js'],
+          title: 'Async/Await in JavaScript',
+          subtitle: 'Handle slow tasks like API calls without freezing your app.',
+          lessons: [
+            {
+              title: 'Synchronous vs. Asynchronous',
+              minutes: 3,
+              explain: {
+                beginner: 'JavaScript runs one instruction at a time. If it waited idly for a slow API call to finish, buttons and scrolling would freeze! Async lets JS start the request, stay responsive, and handle the result when it arrives.',
+                intermediate: 'JS uses a single-threaded Call Stack plus Web APIs/libuv and the Event Loop. Long-running I/O runs asynchronously and schedules its completion callback onto the microtask or macrotask queue.',
+                advanced: 'Promises enqueue .then/await continuations on the Microtask Queue, which drains completely after each call-stack turn before the Event Loop executes the next Macrotask (like setTimeout).'
+              },
+              analogy: 'Synchronous is standing in line staring at the coffee machine until your latte is done. Asynchronous is taking a buzzer, grabbing a seat, and picking it up when it buzzes.',
+              diagram: {
+                type: 'loop',
+                title: 'How the Event Loop stays responsive',
+                steps: [
+                  { label: 'Call Stack', desc: 'Runs your normal JS line by line.' },
+                  { label: 'Web APIs', desc: 'Handles slow tasks (fetch, timers) in background.' },
+                  { label: 'Microtask Queue', desc: 'Holds finished Promise callbacks.' },
+                  { label: 'Event Loop', desc: 'Pushes ready callbacks back when stack is empty.' }
+                ]
+              },
+              codeTitle: 'Non-blocking execution order',
+              codeLang: 'javascript',
+              code: `console.log('1. Start');
+
+setTimeout(() => console.log('2. Timer finished'), 0);
+
+console.log('3. End');
+// Output order: 1. Start → 3. End → 2. Timer finished`,
+              breakdown: [
+                'Even with a 0ms timer, setTimeout waits in the queue until the stack clears.',
+                'Your UI stays clickable while background tasks finish.',
+                'Never block the main thread with huge synchronous loops.'
+              ],
+              takeaways: [
+                'Async keeps apps smooth and responsive during slow network calls.',
+                'Promises represent a future value: pending, fulfilled, or rejected.',
+                'Microtasks (Promises) run before macrotasks (setTimeout).'
+              ],
+              quiz: {
+                q: 'What prints last when running console.log("A"), setTimeout(() => log("B"), 0), console.log("C")?',
+                options: [
+                  'B',
+                  'A',
+                  'C'
+                ],
+                correct: 0,
+                feedback: 'Right! Synchronous logs (A, C) finish on the call stack before the queued timer callback (B) runs.'
+              }
+            },
+            {
+              title: 'Clean Code with async / await',
+              minutes: 3,
+              explain: {
+                beginner: 'Promises work well, but chaining lots of .then() calls can look messy. Writing async before a function lets you use await so asynchronous code reads cleanly from top to bottom.',
+                intermediate: 'await pauses only the current async function — not the entire JavaScript thread. An async function always returns a Promise wrapping its return value.',
+                advanced: 'Wrap awaited calls in try/catch to handle rejections cleanly. Avoid unnecessary async/await pass-throughs if you are just returning a Promise directly (unless inside a try/catch block).'
+              },
+              analogy: 'Think of await like placing a bookmark in one chapter while other people in the house keep going about their day.',
+              diagram: {
+                type: 'flow',
+                title: 'Reading async code top to bottom',
+                steps: [
+                  { label: 'async fn()', desc: 'Marks a function that returns a Promise.' },
+                  { label: 'await fetch()', desc: 'Pauses this function until data arrives.' },
+                  { label: 'await res.json()', desc: 'Parses the JSON body cleanly.' },
+                  { label: 'return data', desc: 'Resolves cleanly for the caller.' }
+                ]
+              },
+              codeTitle: 'From Promise chain to async/await',
+              codeLang: 'javascript',
+              code: `async function getUserProfile(id) {
+  try {
+    const res = await fetch(\`/api/users/\${id}\`);
+    if (!res.ok) throw new Error('User not found');
+    return await res.json();
+  } catch (err) {
+    console.error('Could not load user:', err.message);
+    return null;
+  }
+}`,
+              breakdown: [
+                'try/catch handles both network failures and thrown errors in one place.',
+                'Always check res.ok — fetch only rejects on network failures, not 404/500.',
+                'You can only use await inside an async function (or top-level ES module).'
+              ],
+              takeaways: [
+                'async/await is cleaner syntax built right on top of Promises.',
+                'Use try/catch for predictable error handling.',
+                'await pauses only that function, never the whole browser.'
+              ],
+              quiz: {
+                q: 'What does an async function ALWAYS return?',
+                options: [
+                  'A Promise',
+                  'A JSON string',
+                  'undefined'
+                ],
+                correct: 0,
+                feedback: 'Correct! Even if you return a plain number or object, async automatically wraps it in a Promise.'
+              }
+            },
+            {
+              title: 'Running Tasks in Parallel',
+              minutes: 3,
+              explain: {
+                beginner: 'If you need to fetch a user’s profile AND their notifications, awaiting them one by one wastes time. Promise.all kicks off both requests at the same time so you finish much faster.',
+                intermediate: 'Use Promise.all when every task must succeed (fails fast on first rejection), and Promise.allSettled when you want partial results even if one request fails.',
+                advanced: 'For unbounded lists (e.g. 500 IDs), use bounded concurrency pools (e.g. p-limit) instead of raw Promise.all to avoid overwhelming downstream APIs or exhausting sockets.'
+              },
+              analogy: 'Instead of boiling water, waiting until it is done, and THEN chopping vegetables — you put the pot on AND chop at the same time.',
+              diagram: {
+                type: 'balancer',
+                title: 'Parallel requests with Promise.all',
+                steps: [
+                  { label: 'Promise.all', desc: 'Launches independent requests together.' },
+                  { label: 'GET /profile', desc: 'Runs at the same time (300ms).' },
+                  { label: 'GET /alerts', desc: 'Runs at the same time (250ms).' },
+                  { label: 'Total: ~300ms', desc: 'Finishes in max(300, 250) instead of 550ms!' }
+                ]
+              },
+              codeTitle: 'Speed up independent fetches',
+              codeLang: 'javascript',
+              code: `// Runs both requests at the same time!
+const [profile, alerts] = await Promise.all([
+  fetch('/api/profile').then(r => r.json()),
+  fetch('/api/alerts').then(r => r.json())
+]);
+
+console.log(profile.name, alerts.length);`,
+              breakdown: [
+                'Array destructuring [profile, alerts] keeps results in order.',
+                'Only use Promise.all when tasks do not depend on each other’s output.',
+                'Switch to Promise.allSettled if one failing shouldn’t cancel the rest.'
+              ],
+              takeaways: [
+                'Avoid accidental sequential awaits for independent API calls.',
+                'Promise.all saves real-world wait time.',
+                'Use Promise.allSettled for resilient dashboards with optional widgets.'
+              ],
+              quiz: {
+                q: 'When should you prefer Promise.allSettled over Promise.all?',
+                options: [
+                  'When you still want the successful results even if one promise fails',
+                  'When you want to run requests strictly one after another',
+                  'When you want JavaScript to ignore all errors silently'
+                ],
+                correct: 0,
+                feedback: 'Spot on! Promise.allSettled waits for every promise and reports fulfilled/rejected status for each.'
+              }
+            }
+          ]
+        }
+      ];
+
+      // ============================================================
+      // 3. SMART CUSTOM TOPIC GENERATOR (For any arbitrary query)
+      // ============================================================
+      function titleCase(str) {
+        return str
+          .trim()
+          .replace(/^(teach me|explain|how does|how do|learn|what is|what are|intro to|introduction to|guide to)\s+/i, '')
+          .replace(/\?+$/, '')
+          .trim()
+          .split(/\s+/)
+          .map(w => w.length > 0 ? w[0].toUpperCase() + w.slice(1) : w)
+          .join(' ');
+      }
+
+      function slugify(str) {
+        return str.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'topic';
+      }
+
+      function findCuratedCourse(query) {
+        const lower = query.toLowerCase();
+        return CURRICULUM_BANK.find(c =>
+          c.keywords.some(kw => lower.includes(kw))
+        ) || null;
+      }
+
+      function buildCourse(query, level, depth) {
+        const curated = findCuratedCourse(query);
+        if (curated) {
+          const slice = curated.lessons.slice(0, Math.min(depth, curated.lessons.length));
+          return {
+            id: curated.id,
+            title: curated.title,
+            subtitle: curated.subtitle,
+            level,
+            totalMinutes: slice.reduce((sum, l) => sum + l.minutes, 0),
+            isCustom: false,
+            lessons: slice
+          };
+        }
+
+        // Procedural fallback for ANY custom topic the user enters
+        const cleanTopic = titleCase(query) || 'Modern Software Concepts';
+        const slug = slugify(cleanTopic);
+        const lessonsPool = [
+          {
+            title: `What Is ${cleanTopic}?`,
+            minutes: 3,
+            explain: {
+              beginner: `${cleanTopic} is a practical tech concept designed to solve a clear everyday problem: helping software stay organized, reliable, and easier to build. You don't need to memorize every detail on day one — start by understanding the problem it solves.`,
+              intermediate: `${cleanTopic} introduces a structured pattern that separates responsibilities and makes systems easier to reason about, test, and maintain as your project grows beyond a prototype.`,
+              advanced: `At scale, ${cleanTopic} involves explicit trade-offs between simplicity, throughput, fault isolation, and operational complexity. Evaluating it through invariants and failure modes helps guide architecture decisions.`
+            },
+            analogy: `Imagine organizing a busy kitchen: without a clear station for ${cleanTopic}, everyone bumps into each other. Putting it in place creates a repeatable workflow anyone on the team can follow.`,
+            diagram: {
+              type: 'flow',
+              title: `Core mental model for ${cleanTopic}`,
+              steps: [
+                { label: 'Input / Trigger', desc: `A request, event, or task enters your system.` },
+                { label: `${cleanTopic}`, desc: `Applies its core rule or structure cleanly.` },
+                { label: 'Process', desc: `Transforms or validates the work predictably.` },
+                { label: 'Clear Output', desc: `Delivers a reliable, reusable result.` }
+              ]
+            },
+            codeTitle: `Conceptual sketch for ${cleanTopic}`,
+            codeLang: 'javascript',
+            code: `// High-level pattern for ${cleanTopic}
+function apply_${slug}(input) {
+  // 1. Validate what comes in
+  if (!input) throw new Error('Input is required');
+
+  // 2. Apply the core ${cleanTopic} step
+  const result = { topic: '${cleanTopic}', data: input, ok: true };
+
+  // 3. Return a predictable result
+  return result;
+}`,
+            breakdown: [
+              'Start with clear inputs and validate assumptions early.',
+              `Isolate the core ${cleanTopic} logic so it is easy to test and change.`,
+              'Return a consistent output shape for the rest of your app.'
+            ],
+            takeaways: [
+              `Always connect ${cleanTopic} back to the specific problem it solves.`,
+              'Start small with one working example before optimizing.',
+              'Clear boundaries make debugging dramatically easier.'
+            ],
+            quiz: {
+              q: `What is the best first step when learning ${cleanTopic}?`,
+              options: [
+                'Understand the core problem it solves with one simple example',
+                'Memorize every rare edge case before trying it once',
+                'Avoid drawing or sketching how data flows'
+              ],
+              correct: 0,
+              feedback: `Exactly! Once you grasp the core problem ${cleanTopic} solves, advanced features click into place naturally.`
+            }
+          },
+          {
+            title: `How ${cleanTopic} Works Step-by-Step`,
+            minutes: 4,
+            explain: {
+              beginner: `Most of the magic in ${cleanTopic} disappears once you trace it step by step: something asks for work, a few well-defined layers handle it in order, and you get back a predictable result.`,
+              intermediate: `Think of ${cleanTopic} as a pipeline of stages. Keeping each stage focused makes it easier to log what happened, swap implementations later, and spot bottlenecks quickly.`,
+              advanced: `Instrument each boundary of ${cleanTopic} with structured logs, latency metrics, and explicit timeout/retry budgets so tail-latency spikes and partial failures stay visible.`
+            },
+            analogy: `It works just like an airport check-in: boarding pass check, bag drop, security scan, then gate. Every step does one job well.`,
+            diagram: {
+              type: 'layers',
+              title: `Layered view of ${cleanTopic}`,
+              steps: [
+                { label: 'Interface Layer', desc: 'Where users or other services interact.' },
+                { label: 'Logic Layer', desc: `Core rules and coordination of ${cleanTopic}.` },
+                { label: 'State / Storage', desc: 'Where important data or config is kept safely.' },
+                { label: 'Feedback / Logs', desc: 'Confirms success or highlights errors early.' }
+              ]
+            },
+            codeTitle: `Tracing a ${cleanTopic} workflow`,
+            codeLang: 'bash',
+            code: `# Typical workflow checklist
+# 1. Configure your ${cleanTopic} settings
+# 2. Run a minimal smoke test
+# 3. Inspect output & logs to confirm behavior
+
+echo "Testing ${cleanTopic} setup..."`,
+            breakdown: [
+              'Break the workflow into distinct, inspectable stages.',
+              'Verify each layer works on its own before chaining them together.',
+              'Readable logs cut troubleshooting time in half.'
+            ],
+            takeaways: [
+              `${cleanTopic} is easier to debug when viewed as clear layers.`,
+              'Verify assumptions at each step with small smoke tests.',
+              'Keep configuration separate from core logic.'
+            ],
+            quiz: {
+              q: `Why is it helpful to think of ${cleanTopic} as a series of layers or steps?`,
+              options: [
+                'It isolates responsibilities so you can test and debug one piece at a time',
+                'It makes the system harder to understand on purpose',
+                'It removes the need for documentation'
+              ],
+              correct: 0,
+              feedback: 'Right! Clear separation of steps makes both learning and debugging far simpler.'
+            }
+          },
+          {
+            title: `Real-World Patterns & Common Mistakes`,
+            minutes: 3,
+            explain: {
+              beginner: `The most common beginner mistake with ${cleanTopic} is over-complicating it too soon. Start with the simplest version that works, test it with real input, and only add complexity when you actually feel the pain.`,
+              intermediate: `In team projects, agree on conventions around ${cleanTopic} early: naming, error handling, and small automated tests. Most bugs come from mismatched assumptions rather than complex syntax.`,
+              advanced: `Protect production systems with safe defaults, idempotent operations, gradual rollouts, and clear rollback paths whenever changing ${cleanTopic} behavior.`
+            },
+            analogy: `Build a sturdy bicycle before designing a spaceship — you will learn faster and reach your destination sooner.`,
+            diagram: {
+              type: 'balancer',
+              title: `Decision guide for ${cleanTopic}`,
+              steps: [
+                { label: 'Keep It Simple', desc: 'Avoid premature optimization on day one.' },
+                { label: 'Test Edge Cases', desc: 'Check empty, invalid, and slow inputs.' },
+                { label: 'Document Why', desc: 'Short notes save future-you hours.' },
+                { label: 'Measure First', desc: 'Tune performance based on real numbers.' }
+              ]
+            },
+            codeTitle: `Safe default checklist`,
+            codeLang: 'yaml',
+            code: `best_practices:
+  topic: "${cleanTopic}"
+  rules:
+    - start_with_minimal_working_example
+    - validate_inputs_early
+    - handle_errors_explicitly
+    - write_one_clear_test_per_flow`,
+            breakdown: [
+              'Validate inputs early so bugs surface right at the boundary.',
+              'Handle failure paths explicitly instead of ignoring them.',
+              'One reliable example beats ten half-finished abstractions.'
+            ],
+            takeaways: [
+              'Prefer clarity over cleverness when working with a team.',
+              'Handle error cases gracefully from the start.',
+              'Revisit and refine your design once real usage shows bottlenecks.'
+            ],
+            quiz: {
+              q: `When using ${cleanTopic} in a real project, what usually pays off most?`,
+              options: [
+                'Starting simple, validating inputs, and adding clear error handling',
+                'Skipping tests and copying random snippets without reading them',
+                'Over-engineering for millions of users before building the MVP'
+              ],
+              correct: 0,
+              feedback: 'Spot on! Simple, well-tested foundations scale much better than premature complexity.'
+            }
+          },
+          {
+            title: `Scaling & Performance Tips`,
+            minutes: 3,
+            explain: {
+              beginner: `As more people use your project, even simple ${cleanTopic} setups can slow down. The secret is doing less unnecessary work: cache repeated answers and only process what you actually need.`,
+              intermediate: `Profile before optimizing. Look for repeated work, slow external calls, or oversized payloads, and introduce caching, batching, or pagination where measurements show a real win.`,
+              advanced: `Design for graceful degradation under load: enforce concurrency limits, backpressure, circuit breakers, and cache stampede protection around expensive ${cleanTopic} paths.`
+            },
+            analogy: `A popular café keeps freshly brewed coffee in a carafe instead of grinding one bean per customer from scratch every time.`,
+            diagram: {
+              type: 'tree',
+              title: `Finding the fast path in ${cleanTopic}`,
+              steps: [
+                { label: 'Incoming Load', desc: 'Requests arrive at your app.' },
+                { label: 'Measure / Profile', desc: 'Find the single slowest bottleneck.' },
+                { label: 'Cache / Optimize', desc: 'Skip repeated work safely.' },
+                { label: 'Fast Response', desc: 'Consistent speed even under growth.' }
+              ]
+            },
+            codeTitle: `Simple caching idea (concept)`,
+            codeLang: 'javascript',
+            code: `const cache = new Map();
+
+function getWithCache(key, compute) {
+  if (cache.has(key)) return cache.get(key);
+  const value = compute(key);
+  cache.set(key, value);
+  return value;
+}`,
+            breakdown: [
+              'Check if the answer is already computed before doing heavy work.',
+              'Measure hit rate and set an expiry/invalidation strategy in real apps.',
+              'Always benchmark before and after an optimization.'
+            ],
+            takeaways: [
+              'Measure first — intuition about bottlenecks is often wrong.',
+              'Avoid repeating expensive work with smart caching or batching.',
+              'Keep performance fixes readable and reversible.'
+            ],
+            quiz: {
+              q: 'What should you do BEFORE optimizing a slow part of a system?',
+              options: [
+                'Measure/profile to find the actual bottleneck',
+                'Rewrite the entire codebase in a new language immediately',
+                'Delete error handling to save lines of code'
+              ],
+              correct: 0,
+              feedback: 'Yes! Measuring first ensures you spend time fixing what actually slows users down.'
+            }
+          },
+          {
+            title: `Next Steps & Practice Mini-Project`,
+            minutes: 3,
+            explain: {
+              beginner: `Reading helps, but building makes ${cleanTopic} stick! Give yourself 20 minutes to build a tiny hands-on demo, break something on purpose, and fix it.`,
+              intermediate: `Apply ${cleanTopic} inside a small feature of a project you already care about. Explain how it works in 3 sentences to a friend — any fuzzy part tells you exactly what to review.`,
+              advanced: `Write a brief ADR (Architecture Decision Record) documenting why you chose ${cleanTopic}, which alternatives you rejected, and how you will monitor it in production.`
+            },
+            analogy: `You cannot learn to swim by only reading about water — jump into the shallow end with one small practice exercise.`,
+            diagram: {
+              type: 'loop',
+              title: 'Your active learning loop',
+              steps: [
+                { label: 'Learn Concept', desc: 'Read the plain-English summary & analogy.' },
+                { label: 'Build Tiny Demo', desc: 'Type out and run one working snippet.' },
+                { label: 'Break & Fix', desc: 'Tweak one thing to see what happens.' },
+                { label: 'Teach It Back', desc: 'Summarize it in your own words.' }
+              ]
+            },
+            codeTitle: `20-minute practice prompt`,
+            codeLang: 'text',
+            code: `Mini-Project Idea: "${cleanTopic} Sandbox"
+1. Create a tiny folder or scratch file.
+2. Implement one basic ${cleanTopic} flow.
+3. Intentionally pass an invalid input and handle the error cleanly.
+4. Write a 3-line README explaining it in simple words.`,
+            breakdown: [
+              'Keep the practice scope small enough to finish in one sitting.',
+              'Testing an invalid input teaches you more than the happy path alone.',
+              'Explaining it simply locks the mental model in memory.'
+            ],
+            takeaways: [
+              'Hands-on practice turns recognition into real mastery.',
+              'Small, finished demos beat ambitious unfinished ones.',
+              'Revisit this lesson at Intermediate or Advanced level as you grow.'
+            ],
+            quiz: {
+              q: 'Which habit makes new tech concepts stick in long-term memory fastest?',
+              options: [
+                'Building a tiny hands-on example and explaining it in your own words',
+                'Skimming 10 articles without trying a single example',
+                'Avoiding mistakes at all costs'
+              ],
+              correct: 0,
+              feedback: 'You nailed it! Active recall and small hands-on experiments build real confidence.'
+            }
+          }
+        ];
+
+        const slice = lessonsPool.slice(0, Math.min(depth, lessonsPool.length));
+        return {
+          id: slug,
+          title: cleanTopic,
+          subtitle: `Personalized guide to ${cleanTopic} in simple words.`,
+          level,
+          totalMinutes: slice.reduce((sum, l) => sum + l.minutes, 0),
+          isCustom: true,
+          lessons: slice
+        };
+      }
+
+      // ============================================================
+      // 4. INTERACTIVE SVG ILLUSTRATION ENGINE
+      // ============================================================
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function truncateLabel(str, max) {
+        return str.length > max ? str.slice(0, max - 1) + '…' : str;
+      }
+
+      function renderDiagramSVG(diagram, activeStep) {
+        const steps = diagram.steps;
+        const chartVars = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)'];
+        const accent = chartVars[activeStep % chartVars.length];
+
+        if (diagram.type === 'flow' || diagram.type === 'shipping') {
+          // 4 horizontal connected boxes
+          const boxes = steps.map((s, i) => {
+            const x = 18 + i * 168;
+            const y = 44;
+            const w = 136;
+            const h = 76;
+            const isActive = i === activeStep;
+            const stroke = isActive ? accent : 'var(--border)';
+            const strokeW = isActive ? 2.5 : 1.4;
+            const fill = isActive ? 'var(--card)' : 'var(--background)';
+            const badgeColor = chartVars[i % chartVars.length];
+            const arrow = i < steps.length - 1
+              ? `<path d="M${x + w + 4} 82 L${x + w + 26} 82" stroke="${i === activeStep ? accent : 'var(--border)'}" stroke-width="2" stroke-linecap="round"/>
+                 <polyline points="${x + w + 20},76 ${x + w + 27},82 ${x + w + 20},88" fill="none" stroke="${i === activeStep ? accent : 'var(--border)'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`
+              : '';
+            return `
+              <g class="svg-node" data-step="${i}" opacity="${isActive ? 1 : 0.78}">
+                <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}" />
+                <circle cx="${x + 20}" cy="${y + 22}" r="9" fill="${badgeColor}" />
+                <text x="${x + 20}" y="${y + 26}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--background)">${i + 1}</text>
+                <text x="${x + 14}" y="${y + 52}" font-size="12.5" font-weight="600" fill="var(--foreground)">${escapeHtml(truncateLabel(s.label, 16))}</text>
+              </g>
+              ${arrow}
+            `;
+          }).join('');
+
+          return `
+            <svg viewBox="0 0 676 156" class="w-full h-auto block" role="img" aria-label="${escapeHtml(diagram.title)}">
+              ${boxes}
+            </svg>
+          `;
+        }
+
+        if (diagram.type === 'layers') {
+          const layers = steps.map((s, i) => {
+            const x = 98;
+            const w = 480;
+            const y = 14 + i * 38;
+            const h = 30;
+            const isActive = i === activeStep;
+            const badgeColor = chartVars[i % chartVars.length];
+            return `
+              <g class="svg-node" data-step="${i}" opacity="${isActive ? 1 : 0.76}">
+                <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${isActive ? 'var(--card)' : 'var(--background)'}" stroke="${isActive ? badgeColor : 'var(--border)'}" stroke-width="${isActive ? 2.4 : 1.3}" />
+                <rect x="${x + 6}" y="${y + 6}" width="10" height="18" rx="3" fill="${badgeColor}" />
+                <text x="${x + 26}" y="${y + 19.5}" font-size="12.5" font-weight="600" fill="var(--foreground)">${escapeHtml(truncateLabel(s.label, 28))}</text>
+                <text x="${x + w - 14}" y="${y + 19.5}" text-anchor="end" font-size="11.5" fill="var(--muted-foreground)">Layer ${i + 1}</text>
+              </g>
+            `;
+          }).join('');
+
+          return `
+            <svg viewBox="0 0 676 172" class="w-full h-auto block" role="img" aria-label="${escapeHtml(diagram.title)}">
+              ${layers}
+            </svg>
+          `;
+        }
+
+        if (diagram.type === 'branch') {
+          const nodes = [
+            { x: 96, y: 112, label: steps[0]?.label || 'main' },
+            { x: 256, y: 52, label: steps[1]?.label || 'branch' },
+            { x: 416, y: 52, label: steps[2]?.label || 'commit' },
+            { x: 572, y: 112, label: steps[3]?.label || 'merge' }
+          ];
+          return `
+            <svg viewBox="0 0 676 170" class="w-full h-auto block" role="img" aria-label="${escapeHtml(diagram.title)}">
+              <!-- main line -->
+              <path d="M 40 112 L 636 112" stroke="var(--border)" stroke-width="3.5" stroke-linecap="round" />
+              <!-- feature curve -->
+              <path d="M 96 112 C 156 112, 180 52, 256 52 L 416 52 C 492 52, 512 112, 572 112" fill="none" stroke="var(--chart-2)" stroke-width="3" stroke-linecap="round" />
+              ${nodes.map((n, i) => {
+                const isActive = i === activeStep;
+                const col = chartVars[i % chartVars.length];
+                return `
+                  <g class="svg-node" data-step="${i}" opacity="${isActive ? 1 : 0.8}">
+                    <circle cx="${n.x}" cy="${n.y}" r="${isActive ? 16 : 12}" fill="${col}" stroke="var(--card)" stroke-width="3" />
+                    <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--background)">${i + 1}</text>
+                    <text x="${n.x}" y="${i === 1 || i === 2 ? n.y - 24 : n.y + 34}" text-anchor="middle" font-size="12" font-weight="600" fill="${isActive ? 'var(--foreground)' : 'var(--muted-foreground)'}">${escapeHtml(truncateLabel(n.label, 18))}</text>
+                  </g>
+                `;
+              }).join('')}
+            </svg>
+          `;
+        }
+
+        if (diagram.type === 'tree') {
+          const coords = [
+            { x: 338, y: 34 },
+            { x: 196, y: 92 },
+            { x: 480, y: 92 },
+            { x: 480, y: 146 }
+          ];
+          return `
+            <svg viewBox="0 0 676 180" class="w-full h-auto block" role="img" aria-label="${escapeHtml(diagram.title)}">
+              <line x1="338" y1="50" x2="196" y2="76" stroke="var(--border)" stroke-width="2" />
+              <line x1="338" y1="50" x2="480" y2="76" stroke="var(--chart-1)" stroke-width="2.5" />
+              <line x1="480" y1="108" x2="480" y2="130" stroke="var(--chart-3)" stroke-width="2.5" />
+              ${steps.map((s, i) => {
+                const c = coords[i];
+                const isActive = i === activeStep;
+                const col = chartVars[i % chartVars.length];
+                return `
+                  <g class="svg-node" data-step="${i}" opacity="${isActive ? 1 : 0.78}">
+                    <rect x="${c.x - 90}" y="${c.y - 16}" width="180" height="32" rx="10" fill="${isActive ? 'var(--card)' : 'var(--background)'}" stroke="${isActive ? col : 'var(--border)'}" stroke-width="${isActive ? 2.4 : 1.3}" />
+                    <circle cx="${c.x - 70}" cy="${c.y}" r="8" fill="${col}" />
+                    <text x="${c.x - 70}" y="${c.y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--background)">${i + 1}</text>
+                    <text x="${c.x - 54}" y="${c.y + 4}" font-size="12" font-weight="600" fill="var(--foreground)">${escapeHtml(truncateLabel(s.label, 18))}</text>
+                  </g>
+                `;
+              }).join('')}
+            </svg>
+          `;
+        }
+
+        if (diagram.type === 'loop') {
+          const pts = [
+            { x: 188, y: 48 },
+            { x: 488, y: 48 },
+            { x: 488, y: 128 },
+            { x: 188, y: 128 }
+          ];
+          return `
+            <svg viewBox="0 0 676 176" class="w-full h-auto block" role="img" aria-label="${escapeHtml(diagram.title)}">
+              <rect x="188" y="48" width="300" height="80" rx="40" fill="none" stroke="var(--border)" stroke-width="2.2" stroke-dasharray="6 6" />
+              <text x="338" y="92" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted-foreground)">Continuous Cycle</text>
+              ${steps.map((s, i) => {
+                const p = pts[i];
+                const isActive = i === activeStep;
+                const col = chartVars[i % chartVars.length];
+                return `
+                  <g class="svg-node" data-step="${i}" opacity="${isActive ? 1 : 0.8}">
+                    <rect x="${p.x - 86}" y="${p.y - 20}" width="172" height="40" rx="12" fill="${isActive ? 'var(--card)' : 'var(--background)'}" stroke="${isActive ? col : 'var(--border)'}" stroke-width="${isActive ? 2.5 : 1.3}" />
+                    <circle cx="${p.x - 66}" cy="${p.y}" r="9" fill="${col}" />
+                    <text x="${p.x - 66}" y="${p.y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--background)">${i + 1}</text>
+                    <text x="${p.x - 50}" y="${p.y + 4}" font-size="12" font-weight="600" fill="var(--foreground)">${escapeHtml(truncateLabel(s.label, 16))}</text>
+                  </g>
+                `;
+              }).join('')}
+            </svg>
+          `;
+        }
+
+        // Default: Hub-and-spoke ('balancer')
+        const targets = [
+          { x: 486, y: 34 },
+          { x: 486, y: 88 },
+          { x: 486, y: 142 }
+        ];
+        return `
+          <svg viewBox="0 0 676 176" class="w-full h-auto block" role="img" aria-label="${escapeHtml(diagram.title)}">
+            ${targets.map((t, i) => {
+              const activeLine = activeStep === 0 || activeStep === i + 1;
+              return `<path d="M 244 88 C 320 88, 326 ${t.y}, 396 ${t.y}" fill="none" stroke="${activeLine ? chartVars[(i + 1) % chartVars.length] : 'var(--border)'}" stroke-width="${activeLine ? 2.6 : 1.5}" stroke-linecap="round" />`;
+            }).join('')}
+
+            <!-- Hub node -->
+            <g class="svg-node" data-step="0" opacity="${activeStep === 0 ? 1 : 0.82}">
+              <rect x="64" y="60" width="180" height="56" rx="14" fill="${activeStep === 0 ? 'var(--card)' : 'var(--background)'}" stroke="${activeStep === 0 ? chartVars[0] : 'var(--border)'}" stroke-width="${activeStep === 0 ? 2.6 : 1.4}" />
+              <circle cx="88" cy="88" r="10" fill="${chartVars[0]}" />
+              <text x="88" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--background)">1</text>
+              <text x="106" y="92" font-size="12.5" font-weight="600" fill="var(--foreground)">${escapeHtml(truncateLabel(steps[0]?.label || 'Hub', 16))}</text>
+            </g>
+
+            <!-- Spoke nodes -->
+            ${targets.map((t, i) => {
+              const sIdx = i + 1;
+              const s = steps[sIdx];
+              if (!s) return '';
+              const isActive = activeStep === sIdx;
+              const col = chartVars[sIdx % chartVars.length];
+              return `
+                <g class="svg-node" data-step="${sIdx}" opacity="${isActive ? 1 : 0.8}">
+                  <rect x="${t.x - 90}" y="${t.y - 19}" width="180" height="38" rx="10" fill="${isActive ? 'var(--card)' : 'var(--background)'}" stroke="${isActive ? col : 'var(--border)'}" stroke-width="${isActive ? 2.5 : 1.3}" />
+                  <circle cx="${t.x - 68}" cy="${t.y}" r="9" fill="${col}" />
+                  <text x="${t.x - 68}" y="${t.y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--background)">${sIdx + 1}</text>
+                  <text x="${t.x - 51}" y="${t.y + 4}" font-size="12" font-weight="600" fill="var(--foreground)">${escapeHtml(truncateLabel(s.label, 16))}</text>
+                </g>
+              `;
+            }).join('')}
+          </svg>
+        `;
+      }
+
+      // ============================================================
+      // 5. FOLLOW-UP TUTOR RESPONDER
+      // ============================================================
+      function answerFollowUp(question, lesson, course) {
+        const q = question.toLowerCase();
+        if (q.includes('analogy')) {
+          return `Another way to picture "${lesson.title}": ${lesson.analogy} Think of each moving part as having one clear job so the whole ${course.title} workflow stays predictable.`;
+        }
+        if (q.includes('simpler') || q.includes('eli5') || q.includes('simple')) {
+          return `Super-short version: ${lesson.explain.beginner.split('.')[0]}. Start with the first step in the diagram above, get one tiny example working, and ignore advanced options until you need them.`;
+        }
+        if (q.includes('mistake') || q.includes('pitfall') || q.includes('error')) {
+          return `A common mistake with "${lesson.title}" is skipping the basics (${lesson.takeaways[0]}). Double-check the example code line-by-line and test what happens with one unexpected input.`;
+        }
+        if (q.includes('interview')) {
+          return `Interview tip for "${lesson.title}": Start with the problem it solves in one sentence, walk through the main flow (${lesson.diagram.steps.map(s => s.label).join(' → ')}), and mention one trade-off or practical check.`;
+        }
+        return `Great question about "${lesson.title}"! Keep this anchor in mind: ${lesson.takeaways[0]} In the example above, notice how ${lesson.breakdown[0]} Try clicking each step of the visual diagram above to reinforce how the pieces fit together.`;
+      }
+
+      // ============================================================
+      // 6. DOM REFERENCES & UI RENDERING
+      // ============================================================
+      const el = {
+        viewGenerator: document.getElementById('view-generator'),
+        viewLoading: document.getElementById('view-loading'),
+        viewCourse: document.getElementById('view-course'),
+        btnNewCourse: document.getElementById('btn-new-course'),
+        btnRoadmap: document.getElementById('btn-roadmap'),
+        roadmapModal: document.getElementById('roadmap-modal'),
+        btnCloseRoadmap: document.getElementById('btn-close-roadmap'),
+        btnCloseRoadmapFooter: document.getElementById('btn-close-roadmap-footer'),
+        generateForm: document.getElementById('generate-form'),
+        topicInput: document.getElementById('topic-input'),
+        formError: document.getElementById('form-error'),
+        levelHint: document.getElementById('level-hint'),
+        depthHint: document.getElementById('depth-hint'),
+        topicChips: document.getElementById('topic-chips'),
+        loadingTitle: document.getElementById('loading-title'),
+        loadingStep: document.getElementById('loading-step'),
+        loadingBar: document.getElementById('loading-bar'),
+        loadingActive: document.getElementById('loading-active'),
+        loadingError: document.getElementById('loading-error'),
+        loadingErrorMessage: document.getElementById('loading-error-message'),
+        btnRetryAi: document.getElementById('btn-retry-ai'),
+        btnUseOffline: document.getElementById('btn-use-offline'),
+        btnEditTopic: document.getElementById('btn-edit-topic'),
+        courseSidebar: document.getElementById('course-sidebar'),
+        btnMobileRoadmap: document.getElementById('btn-mobile-roadmap'),
+        mobileProgressText: document.getElementById('mobile-progress-text'),
+        sidebarLevelBadge: document.getElementById('sidebar-level-badge'),
+        sidebarDuration: document.getElementById('sidebar-duration'),
+        sidebarCourseTitle: document.getElementById('sidebar-course-title'),
+        sidebarCourseSubtitle: document.getElementById('sidebar-course-subtitle'),
+        progressLabel: document.getElementById('progress-label'),
+        progressBar: document.getElementById('progress-bar'),
+        roadmapList: document.getElementById('roadmap-list'),
+        lessonContainer: document.getElementById('lesson-container')
+      };
+
+      function showView(name) {
+        el.viewGenerator.classList.toggle('hidden', name !== 'generator');
+        el.viewLoading.classList.toggle('hidden', name !== 'loading');
+        el.viewCourse.classList.toggle('hidden', name !== 'course');
+        el.btnNewCourse.classList.toggle('hidden', name === 'generator');
+      }
+
+      function renderLevelButtons() {
+        document.querySelectorAll('.level-btn').forEach(btn => {
+          const active = btn.dataset.level === state.selectedLevel;
+          btn.style.background = active ? 'var(--primary)' : 'transparent';
+          btn.style.color = active ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
+        });
+        el.levelHint.textContent = LEVEL_META[state.selectedLevel].hint;
+      }
+
+      function renderDepthButtons() {
+        document.querySelectorAll('.depth-btn').forEach(btn => {
+          const active = Number(btn.dataset.depth) === state.selectedDepth;
+          btn.style.background = active ? 'var(--primary)' : 'transparent';
+          btn.style.color = active ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
+        });
+        el.depthHint.textContent = state.selectedDepth === 3
+          ? 'Core mental model + visual diagrams (~10 min).'
+          : 'Complete roadmap with hands-on patterns (~16 min).';
+      }
+
+      function renderPopularChips() {
+        el.topicChips.innerHTML = POPULAR_TOPICS.map(t => `
+          <button type="button" data-topic="${escapeHtml(t.query)}" class="topic-chip px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors cursor-pointer">
+            ${escapeHtml(t.label)}
+          </button>
+        `).join('');
+
+        el.topicChips.querySelectorAll('.topic-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            el.topicInput.value = chip.dataset.topic;
+            el.formError.classList.add('hidden');
+            startGeneration(chip.dataset.topic);
+          });
+        });
+      }
+
+      function renderSidebar() {
+        const c = state.course;
+        if (!c) return;
+
+        el.sidebarLevelBadge.textContent = LEVEL_META[c.level].label;
+        el.sidebarDuration.textContent = `~${c.totalMinutes} min`;
+        el.sidebarCourseTitle.textContent = c.title;
+        el.sidebarCourseSubtitle.textContent = c.subtitle;
+
+        const total = c.lessons.length;
+        const done = state.completed.size;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+
+        el.progressLabel.textContent = `${done} / ${total} completed`;
+        el.mobileProgressText.textContent = `${done}/${total} done`;
+        el.progressBar.style.width = `${pct}%`;
+
+        el.roadmapList.innerHTML = c.lessons.map((lesson, idx) => {
+          const isActive = idx === state.activeLessonIndex;
+          const isDone = state.completed.has(idx);
+          const isLast = idx === c.lessons.length - 1;
+          return `
+            <div class="relative flex items-stretch gap-3">
+              ${!isLast ? `<div class="absolute left-[13px] top-7 bottom-0 w-px bg-[var(--border)]"></div>` : ''}
+              <button type="button" data-lesson-idx="${idx}" class="roadmap-item w-full text-left flex items-start gap-3 p-2 rounded-xl transition-colors cursor-pointer ${isActive ? 'bg-[var(--background)] border border-[var(--border)]' : 'border border-transparent hover:bg-[var(--background)]/60'}">
+                <span class="relative z-10 mt-0.5 w-6 h-6 rounded-full shrink-0 flex items-center justify-center text-xs font-bold border transition-colors"
+                  style="${isDone
+                    ? 'background: var(--success); border-color: var(--success); color: var(--background);'
+                    : isActive
+                      ? 'background: var(--primary); border-color: var(--primary); color: var(--primary-foreground);'
+                      : 'background: var(--card); border-color: var(--border); color: var(--muted-foreground);'}">
+                  ${isDone ? '✓' : idx + 1}
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-xs font-semibold leading-snug ${isActive ? 'text-[var(--foreground)]' : 'text-[var(--muted-foreground)]'}">
+                    ${escapeHtml(lesson.title)}
+                  </span>
+                  <span class="block text-xs text-[var(--muted-foreground)] mt-0.5">
+                    ${lesson.minutes} min read
+                  </span>
+                </span>
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        el.roadmapList.querySelectorAll('.roadmap-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeLessonIndex = Number(btn.dataset.lessonIdx);
+            state.diagramStep = 0;
+            state.mobileSidebarOpen = false;
+            updateMobileSidebarVisibility();
+            renderCourse();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+
+        document.querySelectorAll('.switch-level-btn').forEach(btn => {
+          const active = btn.dataset.switchLevel === c.level;
+          btn.style.background = active ? 'var(--primary)' : 'transparent';
+          btn.style.color = active ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
+          btn.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
+        });
+      }
+
+      function updateMobileSidebarVisibility() {
+        if (window.innerWidth >= 1024) {
+          el.courseSidebar.classList.remove('hidden');
+        } else {
+          el.courseSidebar.classList.toggle('hidden', !state.mobileSidebarOpen);
+        }
+      }
+
+      function renderLesson() {
+        const c = state.course;
+        const idx = state.activeLessonIndex;
+        const lesson = c.lessons[idx];
+        const isDone = state.completed.has(idx);
+        const levelMeta = LEVEL_META[c.level];
+        const explanation = lesson.explain[c.level] || lesson.explain.beginner;
+        const selectedQuiz = state.quizAnswers[idx];
+        const answered = selectedQuiz !== undefined;
+        const isCorrect = selectedQuiz === lesson.quiz.correct;
+        const currentStep = Math.min(state.diagramStep, lesson.diagram.steps.length - 1);
+        const activeStepObj = lesson.diagram.steps[currentStep];
+        const followUps = state.followUps[idx] || [];
+        const isFollowUpLoading = Boolean(state.followUpPending[idx]);
+        const followUpErr = state.followUpError[idx] || null;
+        const courseSources = Array.isArray(c.sources) ? c.sources : [];
+        const isAiCourse = c.generatedBy === 'ai';
+
+        el.lessonContainer.innerHTML = `
+          <!-- Lesson Header Card -->
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-2 py-0.5 rounded-full font-semibold" style="background: var(--primary); color: var(--primary-foreground);">
+                  Lesson ${idx + 1} of ${c.lessons.length}
+                </span>
+                <span class="px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">
+                  ${levelMeta.label}
+                </span>
+                <span class="px-2 py-0.5 rounded-full border border-[var(--border)] font-medium" style="color: ${isAiCourse ? 'var(--success)' : 'var(--warning)'};">
+                  ${isAiCourse ? 'AI Tutor' : 'Offline Template'}
+                </span>
+                <span class="text-[var(--muted-foreground)]">~${lesson.minutes} min</span>
+              </div>
+              <button id="btn-toggle-complete" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer"
+                style="${isDone
+                  ? 'background: var(--success); border-color: var(--success); color: var(--background);'
+                  : 'background: var(--background); border-color: var(--border); color: var(--foreground);'}">
+                ${isDone ? '✓ Completed' : 'Mark Complete'}
+              </button>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight">${escapeHtml(lesson.title)}</h1>
+
+            <!-- Simple Explanation -->
+            <div class="mt-4 text-sm sm:text-base leading-relaxed">
+              <span class="font-semibold" style="color: var(--primary);">${levelMeta.tonePrefix}</span>
+              ${escapeHtml(explanation)}
+            </div>
+
+            <!-- Everyday Analogy Callout -->
+            <div class="mt-4 p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+              <div class="text-xs font-semibold uppercase tracking-wide mb-1" style="color: var(--chart-3);">Everyday Analogy</div>
+              <p class="text-sm text-[var(--foreground)]">${escapeHtml(lesson.analogy)}</p>
+            </div>
+          </div>
+
+          <!-- Interactive Visual Illustration Card -->
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wide" style="color: var(--chart-2);">Visual Illustration</div>
+                <h2 class="text-sm sm:text-base font-bold mt-0.5">${escapeHtml(lesson.diagram.title)}</h2>
+              </div>
+              <span class="text-xs text-[var(--muted-foreground)]">Click any node or step</span>
+            </div>
+
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 sm:p-4 overflow-x-auto">
+              ${renderDiagramSVG(lesson.diagram, currentStep)}
+            </div>
+
+            <!-- Interactive step controls -->
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              ${lesson.diagram.steps.map((s, si) => `
+                <button type="button" data-diagram-step="${si}" class="diag-step-btn px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors cursor-pointer"
+                  style="${si === currentStep
+                    ? 'background: var(--primary); border-color: var(--primary); color: var(--primary-foreground);'
+                    : 'background: var(--background); border-color: var(--border); color: var(--muted-foreground);'}">
+                  ${si + 1}. ${escapeHtml(s.label)}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="mt-3 p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm">
+              <span class="font-semibold">Step ${currentStep + 1} — ${escapeHtml(activeStepObj.label)}:</span>
+              <span class="text-[var(--muted-foreground)]"> ${escapeHtml(activeStepObj.desc)}</span>
+            </div>
+          </div>
+
+          <!-- Hands-On Example Card -->
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wide" style="color: var(--chart-1);">Example</div>
+                <h2 class="text-sm sm:text-base font-bold mt-0.5">${escapeHtml(lesson.codeTitle)}</h2>
+              </div>
+              <button id="btn-copy-code" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors cursor-pointer">
+                Copy
+              </button>
+            </div>
+
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 overflow-x-auto code-scroll">
+              <pre class="m-0 text-xs sm:text-sm font-mono leading-relaxed" style="color: var(--code-foreground);"><code>${escapeHtml(lesson.code)}</code></pre>
+            </div>
+
+            <div class="mt-4 space-y-2">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)]">What this does:</div>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-[var(--foreground)] list-disc pl-5 m-0">
+                ${lesson.breakdown.map(b => `<li>${escapeHtml(b)}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Key Takeaways & Quick Check -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Takeaways -->
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5">
+              <h2 class="text-sm font-bold mb-3">Key Takeaways</h2>
+              <ul class="space-y-2.5 m-0 p-0 list-none">
+                ${lesson.takeaways.map(t => `
+                  <li class="flex items-start gap-2.5 text-xs sm:text-sm">
+                    <span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--success);"></span>
+                    <span>${escapeHtml(t)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <!-- Interactive Quiz -->
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5">
+              <div class="text-xs font-semibold uppercase tracking-wide mb-1" style="color: var(--chart-4);">Quick Check</div>
+              <p class="text-xs sm:text-sm font-semibold mb-3">${escapeHtml(lesson.quiz.q)}</p>
+              <div class="space-y-2">
+                ${lesson.quiz.options.map((opt, oi) => {
+                  let style = 'background: var(--background); border-color: var(--border); color: var(--foreground);';
+                  if (answered) {
+                    if (oi === lesson.quiz.correct) {
+                      style = 'background: var(--background); border-color: var(--success); color: var(--foreground);';
+                    } else if (oi === selectedQuiz) {
+                      style = 'background: var(--background); border-color: var(--error); color: var(--foreground);';
+                    }
+                  }
+                  return `
+                    <button type="button" data-quiz-opt="${oi}" class="quiz-opt w-full text-left p-2.5 rounded-xl border text-xs sm:text-sm transition-colors cursor-pointer" style="${style}">
+                      ${escapeHtml(opt)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${answered ? `
+                <div class="mt-3 p-3 rounded-xl border text-xs" style="border-color: ${isCorrect ? 'var(--success)' : 'var(--warning)'}; background: var(--background);">
+                  <span class="font-semibold">${isCorrect ? 'Correct!' : 'Not quite — try again:'}</span>
+                  <span class="text-[var(--muted-foreground)]"> ${escapeHtml(isCorrect ? lesson.quiz.feedback : 'Give another option a shot to check your understanding.')}</span>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Inline Follow-up Mini-Tutor -->
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5">
+            <h2 class="text-sm font-bold mb-1">Ask a follow-up question</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mb-3">Stuck on something in this lesson? Ask your AI tutor for a simpler explanation, fresh analogy, or quiz hint.</p>
+
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              ${['Another analogy', 'Explain simpler', 'Give me a quiz hint', 'Common mistake'].map(prompt => `
+                <button type="button" ${isFollowUpLoading ? 'disabled' : ''} data-followup-preset="${escapeHtml(prompt)}" class="followup-preset px-2.5 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors cursor-pointer ${isFollowUpLoading ? 'opacity-40 cursor-not-allowed' : ''}">
+                  ${escapeHtml(prompt)}
+                </button>
+              `).join('')}
+            </div>
+
+            <form id="followup-form" class="flex gap-2">
+              <input id="followup-input" type="text" ${isFollowUpLoading ? 'disabled' : ''} placeholder="Ask about ${escapeHtml(lesson.title)}..." class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+              <button type="submit" ${isFollowUpLoading ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs font-semibold shrink-0 cursor-pointer ${isFollowUpLoading ? 'opacity-40 cursor-not-allowed' : ''}" style="background: var(--primary); color: var(--primary-foreground);">
+                ${isFollowUpLoading ? 'Thinking…' : 'Ask'}
+              </button>
+            </form>
+
+            ${followUpErr ? `
+              <div class="mt-3 p-3 rounded-xl border text-xs space-y-2" style="border-color: var(--warning); background: var(--background);">
+                <div><span class="font-semibold">AI tutor unavailable:</span> <span class="text-[var(--muted-foreground)]">${escapeHtml(followUpErr.message)}</span></div>
+                <div class="flex flex-wrap gap-2">
+                  <button id="btn-retry-followup" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer" style="background: var(--primary); color: var(--primary-foreground);">Retry</button>
+                  <button id="btn-offline-followup" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">Use quick offline hint</button>
+                </div>
+              </div>
+            ` : ''}
+
+            ${followUps.length ? `
+              <div class="mt-4 space-y-2.5 border-t border-[var(--border)] pt-3">
+                ${followUps.map(item => `
+                  <div class="text-xs sm:text-sm space-y-1">
+                    <div class="font-semibold">You: <span class="font-normal text-[var(--muted-foreground)]">${escapeHtml(item.q)}</span></div>
+                    <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] leading-relaxed">
+                      <div style="white-space: pre-wrap;">${escapeHtml(item.a)}</div>
+                      ${item.mode === 'offline' ? `<div class="mt-1.5 text-xs text-[var(--muted-foreground)]">Quick offline hint</div>` : ''}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Learning Sources (Transparency) -->
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h2 class="text-sm font-bold">Learning Sources</h2>
+              <span class="text-xs text-[var(--muted-foreground)]">
+                ${courseSources.length ? `${courseSources.length} retrieved` : (isAiCourse ? 'No live docs reached' : 'Built-in template')}
+              </span>
+            </div>
+            ${courseSources.length ? `
+              <p class="text-xs text-[var(--muted-foreground)] mb-3">${escapeHtml(c.retrievalNote || 'Course content was grounded using these trusted documentation pages.')}</p>
+              <ul class="space-y-2 m-0 p-0 list-none">
+                ${courseSources.map(src => `
+                  <li class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-medium block truncate" style="color: var(--link); text-decoration: none;">
+                        ${escapeHtml(src.title)} ↗
+                      </a>
+                      <span class="text-xs text-[var(--muted-foreground)] block truncate">${escapeHtml(src.url)}</span>
+                    </div>
+                    <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)] shrink-0" style="align-self: flex-start;">
+                      ${escapeHtml(src.category || 'Trusted Source')}
+                    </span>
+                  </li>
+                `).join('')}
+              </ul>
+            ` : `
+              <p class="text-xs text-[var(--muted-foreground)]">
+                ${escapeHtml(c.retrievalNote || (isAiCourse
+                  ? 'No external documentation pages could be retrieved for this topic, so lessons were generated from model knowledge without invented citations.'
+                  : 'This lesson uses StaySharp’s built-in offline template. Connect the AI backend to retrieve live documentation and generate custom lessons.'))}
+              </p>
+            `}
+          </div>
+
+          <!-- Previous / Next Navigation -->
+          <div class="flex items-center justify-between gap-3 pt-2 pb-4">
+            <button id="btn-prev-lesson" type="button" ${idx === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] transition-opacity cursor-pointer ${idx === 0 ? 'opacity-40 cursor-not-allowed' : 'hover:border-[var(--primary)]'}">
+              ← Previous Lesson
+            </button>
+            <button id="btn-next-lesson" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer" style="background: var(--primary); color: var(--primary-foreground);">
+              ${idx < c.lessons.length - 1 ? 'Complete & Next →' : (isDone ? 'Explore Another Topic' : 'Finish Course ✓')}
+            </button>
+          </div>
+        `;
+
+        // Wire lesson events
+        document.getElementById('btn-toggle-complete').addEventListener('click', () => {
+          if (state.completed.has(idx)) {
+            state.completed.delete(idx);
+          } else {
+            state.completed.add(idx);
+          }
+          renderCourse();
+        });
+
+        el.lessonContainer.querySelectorAll('[data-diagram-step]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.diagramStep = Number(btn.dataset.diagramStep);
+            renderLesson();
+          });
+        });
+
+        el.lessonContainer.querySelectorAll('.svg-node').forEach(node => {
+          node.addEventListener('click', () => {
+            state.diagramStep = Number(node.dataset.step);
+            renderLesson();
+          });
+        });
+
+        const copyBtn = document.getElementById('btn-copy-code');
+        copyBtn.addEventListener('click', () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lesson.code).catch(() => {});
+          }
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1400);
+        });
+
+        el.lessonContainer.querySelectorAll('.quiz-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.quizAnswers[idx] = Number(btn.dataset.quizOpt);
+            if (Number(btn.dataset.quizOpt) === lesson.quiz.correct) {
+              state.completed.add(idx);
+            }
+            renderCourse();
+          });
+        });
+
+        const submitFollowUp = async (text) => {
+          const trimmed = text.trim();
+          if (!trimmed || state.followUpPending[idx]) return;
+
+          state.followUpPending[idx] = true;
+          delete state.followUpError[idx];
+          renderLesson();
+
+          const history = (state.followUps[idx] || []).slice(-3).map(item => ({
+            q: item.q,
+            a: item.a
+          }));
+
+          try {
+            const res = await fetch('/.netlify/functions/follow-up', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                question: trimmed,
+                courseTitle: c.title,
+                level: c.level,
+                lesson: {
+                  title: lesson.title,
+                  explain: lesson.explain,
+                  analogy: lesson.analogy,
+                  diagram: lesson.diagram,
+                  code: lesson.code,
+                  takeaways: lesson.takeaways,
+                  quiz: { q: lesson.quiz.q }
+                },
+                sources: courseSources,
+                history
+              })
+            });
+
+            let data = null;
+            try {
+              data = await res.json();
+            } catch {
+              data = null;
+            }
+
+            if (!res.ok || !data || !data.ok || typeof data.answer !== 'string') {
+              const msg = (data && data.error)
+                ? data.error
+                : (res.status === 404
+                    ? 'Follow-up AI backend is not deployed yet on this host.'
+                    : 'Could not reach the AI follow-up tutor. Please try again.');
+              throw new Error(msg);
+            }
+
+            if (!state.followUps[idx]) state.followUps[idx] = [];
+            state.followUps[idx].push({
+              q: trimmed,
+              a: data.answer,
+              mode: 'ai'
+            });
+          } catch (err) {
+            state.followUpError[idx] = {
+              q: trimmed,
+              message: err && err.message ? err.message : 'Unable to reach AI tutor right now.'
+            };
+          } finally {
+            state.followUpPending[idx] = false;
+            renderLesson();
+          }
+        };
+
+        el.lessonContainer.querySelectorAll('.followup-preset').forEach(btn => {
+          btn.addEventListener('click', () => submitFollowUp(btn.dataset.followupPreset));
+        });
+
+        const retryFollowUpBtn = document.getElementById('btn-retry-followup');
+        if (retryFollowUpBtn && followUpErr) {
+          retryFollowUpBtn.addEventListener('click', () => submitFollowUp(followUpErr.q));
+        }
+
+        const offlineFollowUpBtn = document.getElementById('btn-offline-followup');
+        if (offlineFollowUpBtn && followUpErr) {
+          offlineFollowUpBtn.addEventListener('click', () => {
+            if (!state.followUps[idx]) state.followUps[idx] = [];
+            state.followUps[idx].push({
+              q: followUpErr.q,
+              a: answerFollowUp(followUpErr.q, lesson, c),
+              mode: 'offline'
+            });
+            delete state.followUpError[idx];
+            renderLesson();
+          });
+        }
+
+        document.getElementById('followup-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('followup-input');
+          submitFollowUp(inp.value);
+        });
+
+        document.getElementById('btn-prev-lesson').addEventListener('click', () => {
+          if (idx > 0) {
+            state.activeLessonIndex = idx - 1;
+            state.diagramStep = 0;
+            renderCourse();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+
+        document.getElementById('btn-next-lesson').addEventListener('click', () => {
+          state.completed.add(idx);
+          if (idx < c.lessons.length - 1) {
+            state.activeLessonIndex = idx + 1;
+            state.diagramStep = 0;
+            renderCourse();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else if (isDone) {
+            showView('generator');
+            el.topicInput.focus();
+          } else {
+            renderCourse();
+          }
+        });
+      }
+
+      function renderCourse() {
+        renderSidebar();
+        renderLesson();
+      }
+
+      function openCourse(courseObj) {
+        state.course = courseObj;
+        state.activeLessonIndex = 0;
+        state.completed = new Set();
+        state.quizAnswers = {};
+        state.diagramStep = 0;
+        state.followUps = {};
+        state.followUpPending = {};
+        state.followUpError = {};
+        state.mobileSidebarOpen = false;
+        showView('course');
+        updateMobileSidebarVisibility();
+        renderCourse();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function showLoadingState() {
+        el.loadingActive.classList.remove('hidden');
+        el.loadingError.classList.add('hidden');
+        showView('loading');
+      }
+
+      function showGenerationError(message) {
+        el.loadingActive.classList.add('hidden');
+        el.loadingError.classList.remove('hidden');
+        el.loadingErrorMessage.textContent = message;
+        showView('loading');
+      }
+
+      function validateClientCourse(course) {
+        if (!course || typeof course !== 'object') return false;
+        if (typeof course.title !== 'string' || !Array.isArray(course.lessons) || course.lessons.length === 0) return false;
+        return course.lessons.every(l =>
+          l && typeof l.title === 'string' &&
+          l.explain && typeof l.explain === 'object' &&
+          l.diagram && Array.isArray(l.diagram.steps) && l.diagram.steps.length >= 3 &&
+          l.quiz && Array.isArray(l.quiz.options) && l.quiz.options.length >= 3 &&
+          Number.isInteger(l.quiz.correct)
+        );
+      }
+
+      async function startGeneration(rawQuery) {
+        const query = rawQuery.trim();
+        if (!query) {
+          el.formError.classList.remove('hidden');
+          el.topicInput.focus();
+          return;
+        }
+        el.formError.classList.add('hidden');
+        state.currentQuery = query;
+        state.lastGenerationError = null;
+
+        showLoadingState();
+        el.loadingTitle.textContent = `Building your "${titleCase(query)}" course...`;
+        el.loadingStep.textContent = 'Checking trusted documentation sources...';
+        el.loadingBar.style.width = '22%';
+
+        const timers = [
+          setTimeout(() => {
+            el.loadingBar.style.width = '52%';
+            el.loadingStep.textContent = `Generating ${LEVEL_META[state.selectedLevel].label.toLowerCase()} lessons with AI...`;
+          }, 900),
+          setTimeout(() => {
+            el.loadingBar.style.width = '82%';
+            el.loadingStep.textContent = 'Validating examples, diagrams & quiz questions...';
+          }, 2200)
+        ];
+
+        const clearTimers = () => timers.forEach(t => clearTimeout(t));
+
+        try {
+          const res = await fetch('/.netlify/functions/generate-course', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              topic: query,
+              level: state.selectedLevel,
+              depth: state.selectedDepth
+            })
+          });
+
+          let data = null;
+          try {
+            data = await res.json();
+          } catch {
+            data = null;
+          }
+
+          clearTimers();
+
+          if (!res.ok || !data || !data.ok) {
+            const msg = (data && data.error)
+              ? data.error
+              : (res.status === 404
+                  ? 'The AI backend endpoint is not deployed on this host yet. You can still use the built-in offline course below.'
+                  : 'We could not generate your AI course right now. Please tap Retry.');
+            state.lastGenerationError = msg;
+            showGenerationError(msg);
+            return;
+          }
+
+          if (!validateClientCourse(data.course)) {
+            const msg = 'The AI response had an unexpected format. Please tap Retry or use the built-in offline course.';
+            state.lastGenerationError = msg;
+            showGenerationError(msg);
+            return;
+          }
+
+          el.loadingBar.style.width = '100%';
+          el.loadingStep.textContent = 'Ready!';
+          openCourse(data.course);
+        } catch {
+          clearTimers();
+          const msg = 'Network error — could not reach the AI tutor. Check your connection, tap Retry, or use the offline course.';
+          state.lastGenerationError = msg;
+          showGenerationError(msg);
+        }
+      }
+
+      // ============================================================
+      // 7. EVENT LISTENERS & INIT
+      // ============================================================
+      document.querySelectorAll('.level-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedLevel = btn.dataset.level;
+          renderLevelButtons();
+        });
+      });
+
+      document.querySelectorAll('.depth-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedDepth = Number(btn.dataset.depth);
+          renderDepthButtons();
+        });
+      });
+
+      document.querySelectorAll('.switch-level-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!state.course) return;
+          state.selectedLevel = btn.dataset.switchLevel;
+          state.course.level = state.selectedLevel;
+          renderLevelButtons();
+          renderCourse();
+        });
+      });
+
+      el.generateForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        startGeneration(el.topicInput.value);
+      });
+
+      el.topicInput.addEventListener('input', () => {
+        el.formError.classList.add('hidden');
+      });
+
+      el.btnNewCourse.addEventListener('click', () => {
+        showView('generator');
+        el.topicInput.focus();
+      });
+
+      el.btnRetryAi.addEventListener('click', () => {
+        if (state.currentQuery) {
+          startGeneration(state.currentQuery);
+        } else {
+          showView('generator');
+          el.topicInput.focus();
+        }
+      });
+
+      el.btnUseOffline.addEventListener('click', () => {
+        const offlineCourse = buildCourse(state.currentQuery || el.topicInput.value || 'Docker containers', state.selectedLevel, state.selectedDepth);
+        offlineCourse.generatedBy = 'offline';
+        offlineCourse.sources = [];
+        offlineCourse.retrievalNote = 'Loaded from StaySharp’s built-in offline templates because the AI tutor was unavailable.';
+        openCourse(offlineCourse);
+      });
+
+      el.btnEditTopic.addEventListener('click', () => {
+        showView('generator');
+        el.topicInput.focus();
+      });
+
+      el.btnMobileRoadmap.addEventListener('click', () => {
+        state.mobileSidebarOpen = !state.mobileSidebarOpen;
+        updateMobileSidebarVisibility();
+      });
+
+      window.addEventListener('resize', updateMobileSidebarVisibility);
+
+      // Roadmap modal
+      const openModal = () => el.roadmapModal.classList.remove('hidden');
+      const closeModal = () => el.roadmapModal.classList.add('hidden');
+      el.btnRoadmap.addEventListener('click', openModal);
+      el.btnCloseRoadmap.addEventListener('click', closeModal);
+      el.btnCloseRoadmapFooter.addEventListener('click', closeModal);
+      el.roadmapModal.addEventListener('click', (e) => {
+        if (e.target === el.roadmapModal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      // Boot
+      renderLevelButtons();
+      renderDepthButtons();
+      renderPopularChips();
+      showView('generator');
+    })();
+  </script>
+</body>
+</html>

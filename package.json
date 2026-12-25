@@ -1,0 +1,14 @@
+{
+  "name": "staysharp-ai-tutor",
+  "version": "1.1.0",
+  "description": "StaySharp (LearnPath) — Personalized AI Tech Tutor with trusted documentation retrieval on Netlify Functions",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/backend.test.mjs",
+    "check": "node --check netlify/functions/generate-course.js && node --check netlify/functions/follow-up.js && node --check netlify/functions/lib/config.js && node --check netlify/functions/lib/llm-adapter.js && node --check netlify/functions/lib/trusted-sources.js && node --check netlify/functions/lib/doc-retriever.js && node --check netlify/functions/lib/course-validator.js"
+  }
+}
