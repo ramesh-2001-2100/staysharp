@@ -1,6 +1,6 @@
 'use strict';
 
-const { getConfig } = require('./lib/config');
+const { getRuntimeConfig } = require('./lib/config');
 const { LlmError, generateCompletion } = require('./lib/llm-adapter');
 const { retrieveTrustedDocs } = require('./lib/doc-retriever');
 const {
@@ -12,7 +12,7 @@ const {
 const JSON_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Headers': 'Content-Type, X-LLM-API-Key, X-LLM-Provider, X-LLM-Model',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
   'Cache-Control': 'no-store'
 };
@@ -129,12 +129,19 @@ async function handleGenerateCourse(event, deps = {}) {
   const rawDepth = Number.parseInt(body.depth, 10);
   const depth = rawDepth === 3 ? 3 : 5;
 
-  const config = deps.config || getConfig();
+  const config = deps.config || getRuntimeConfig(process.env, event.headers);
+  if (config.keySource === 'invalid-user-header') {
+    return respond(400, {
+      ok: false,
+      code: 'INVALID_API_KEY',
+      error: 'The API key format looks invalid. Please check your key in AI Settings.'
+    });
+  }
   if (!config.hasApiKey) {
     return respond(503, {
       ok: false,
       code: 'MISSING_API_KEY',
-      error: 'AI tutor is not configured yet. Please set LLM_API_KEY in your Netlify environment variables (see README.md).'
+      error: 'No API key provided. Add your own key in AI Settings, or use Offline Mode.'
     });
   }
 

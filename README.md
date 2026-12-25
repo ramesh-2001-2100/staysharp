@@ -31,13 +31,21 @@ staysharp/
     └── backend.test.mjs              # Unit & integration tests (node:test)
 ```
 
-## Required Environment Variables
+## Bring Your Own Key (BYOK) & Offline Default
 
-All credentials stay **strictly server-side** inside Netlify Functions. Never put API keys in `index.html`.
+By default, StaySharp runs in **free Offline Mode** with **zero cost to the site owner**:
+- If a learner does **not** enter an API key, StaySharp generates structured offline lessons and quick follow-up hints locally without calling any LLM API.
+- Learners can tap **AI Settings** (top right) at runtime to enter their own **Provider** (`gemini`, `openai`, or `anthropic`), **API Key**, and optional **Model** override.
+- Learners choose whether to keep their key for **This session** (`sessionStorage`, default) or **Remember device** (`localStorage`), and can tap **Clear Key** anytime to wipe it from both stores immediately.
+- User keys are sent over HTTPS in `X-LLM-API-Key` / `X-LLM-Provider` / `X-LLM-Model` headers to the Netlify Function strictly for that request and are **never stored or logged on the server**.
+
+## Optional Server Environment Variables
+
+Setting `LLM_API_KEY` on Netlify is **optional**. Leave it **empty** if you want every learner to use either free Offline Mode or their own key (so you incur zero API charges).
 
 | Variable | Required | Default | Description |
 | --- | --- | --- | --- |
-| `LLM_API_KEY` | **Yes** | — | API key for your chosen LLM provider. (Or set `GEMINI_API_KEY` / `OPENAI_API_KEY` / `ANTHROPIC_API_KEY`.) |
+| `LLM_API_KEY` | No (optional fallback) | — | Optional server-side fallback API key (or `GEMINI_API_KEY` / `OPENAI_API_KEY` / `ANTHROPIC_API_KEY`). User-supplied `X-LLM-API-Key` headers always take precedence. |
 | `LLM_PROVIDER` | No | `gemini` | One of `gemini`, `openai`, or `anthropic`. |
 | `LLM_MODEL` | No | `gemini-2.5-flash` | Overrides the default model for the selected provider. |
 | `LLM_TIMEOUT_MS` | No | `25000` | Timeout in ms for LLM API calls. |

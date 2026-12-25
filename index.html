@@ -74,7 +74,7 @@
       -webkit-font-smoothing: antialiased;
     }
     h1, h2, h3, h4, p { margin: 0; }
-    button, input {
+    button, input, select {
       font-family: inherit;
       font-size: inherit;
       color: inherit;
@@ -394,6 +394,11 @@
           <button id="btn-new-course" type="button" class="hidden px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors cursor-pointer">
             + New Topic
           </button>
+          <button id="btn-ai-settings" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors flex items-center gap-1.5 cursor-pointer" aria-label="AI Settings">
+            <span id="ai-status-dot" class="w-2 h-2 rounded-full shrink-0" style="background: var(--muted-foreground);"></span>
+            <span class="hidden sm:inline">AI Settings</span>
+            <span class="sm:hidden">AI Key</span>
+          </button>
           <button id="btn-roadmap" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors flex items-center gap-1.5 cursor-pointer">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="6" cy="6" r="3"></circle>
@@ -673,6 +678,74 @@
     </div>
   </div>
 
+  <!-- AI Settings (Bring Your Own Key) Modal -->
+  <div id="ai-settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(0, 0, 0, 0.55);" role="dialog" aria-modal="true" aria-labelledby="ai-settings-title">
+    <div class="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 shadow-xl">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <h3 id="ai-settings-title" class="text-base font-bold">AI Settings (Optional)</h3>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Use your own API key for live AI + trusted docs. Without a key, StaySharp runs free in Offline Mode.</p>
+        </div>
+        <button id="btn-close-ai-settings" type="button" class="p-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--background)] cursor-pointer" aria-label="Close AI Settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="ai-settings-form" class="space-y-4">
+        <div id="ai-mode-banner" class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs">
+          Status: <strong id="ai-mode-status">Offline Mode (no key saved)</strong>
+        </div>
+
+        <div>
+          <label for="ai-provider-select" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1.5">AI Provider</label>
+          <select id="ai-provider-select" class="w-full px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+            <option value="gemini">Google Gemini (gemini-2.5-flash)</option>
+            <option value="openai">OpenAI (gpt-4o-mini)</option>
+            <option value="anthropic">Anthropic (claude-3-5-haiku-latest)</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="ai-key-input" class="text-xs font-medium text-[var(--muted-foreground)]">API Key</label>
+            <button id="btn-toggle-key-visibility" type="button" class="text-xs cursor-pointer" style="color: var(--link);">Show</button>
+          </div>
+          <input id="ai-key-input" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key here..." class="w-full px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+
+        <div>
+          <label for="ai-model-input" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1.5">Model (optional override)</label>
+          <input id="ai-model-input" type="text" autocomplete="off" placeholder="Default: gemini-2.5-flash" class="w-full px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+
+        <div>
+          <span class="block text-xs font-medium text-[var(--muted-foreground)] mb-1.5">Save preference</span>
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+            <button type="button" data-storage="session" class="ai-storage-btn py-2 px-2 text-xs font-medium rounded-lg transition-all cursor-pointer">This session</button>
+            <button type="button" data-storage="local" class="ai-storage-btn py-2 px-2 text-xs font-medium rounded-lg transition-all cursor-pointer">Remember device</button>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1.5">
+            Your key stays in your browser and is sent over HTTPS only to process your request. It is never stored or logged on our server.
+          </p>
+        </div>
+
+        <p id="ai-settings-msg" class="text-xs hidden"></p>
+
+        <div class="flex flex-col sm:flex-row gap-2 pt-1">
+          <button type="submit" class="flex-1 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer" style="background: var(--primary); color: var(--primary-foreground);">
+            Save Key
+          </button>
+          <button id="btn-clear-ai-key" type="button" class="flex-1 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">
+            Clear Key
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
     (function () {
       'use strict';
@@ -709,6 +782,75 @@
         { label: 'Async/Await in JS', query: 'Async await in JavaScript' }
       ];
 
+      const AI_STORAGE_KEY = 'staysharp_ai_settings_v1';
+      const PROVIDER_DEFAULTS = {
+        gemini: { label: 'Google Gemini', model: 'gemini-2.5-flash' },
+        openai: { label: 'OpenAI', model: 'gpt-4o-mini' },
+        anthropic: { label: 'Anthropic', model: 'claude-3-5-haiku-latest' }
+      };
+
+      function safeReadStorage(store) {
+        try {
+          const raw = store.getItem(AI_STORAGE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return null;
+          const provider = PROVIDER_DEFAULTS[parsed.provider] ? parsed.provider : 'gemini';
+          return {
+            provider,
+            apiKey: typeof parsed.apiKey === 'string' ? parsed.apiKey.trim() : '',
+            model: typeof parsed.model === 'string' ? parsed.model.trim() : ''
+          };
+        } catch {
+          return null;
+        }
+      }
+
+      function loadAiSettings() {
+        const fromSession = safeReadStorage(window.sessionStorage);
+        if (fromSession && fromSession.apiKey) {
+          return { ...fromSession, storage: 'session' };
+        }
+        const fromLocal = safeReadStorage(window.localStorage);
+        if (fromLocal && fromLocal.apiKey) {
+          return { ...fromLocal, storage: 'local' };
+        }
+        return { provider: 'gemini', apiKey: '', model: '', storage: 'session' };
+      }
+
+      function saveAiSettings(settings) {
+        try { window.sessionStorage.removeItem(AI_STORAGE_KEY); } catch {}
+        try { window.localStorage.removeItem(AI_STORAGE_KEY); } catch {}
+        const payload = JSON.stringify({
+          provider: settings.provider,
+          apiKey: settings.apiKey,
+          model: settings.model
+        });
+        const target = settings.storage === 'local' ? window.localStorage : window.sessionStorage;
+        try { target.setItem(AI_STORAGE_KEY, payload); } catch {}
+      }
+
+      function clearAiSettings() {
+        try { window.sessionStorage.removeItem(AI_STORAGE_KEY); } catch {}
+        try { window.localStorage.removeItem(AI_STORAGE_KEY); } catch {}
+      }
+
+      function hasUserApiKey() {
+        return Boolean(state.ai && state.ai.apiKey && state.ai.apiKey.trim().length > 0);
+      }
+
+      function getAiRequestHeaders() {
+        const headers = { 'Content-Type': 'application/json' };
+        if (hasUserApiKey()) {
+          headers['X-LLM-API-Key'] = state.ai.apiKey.trim();
+          headers['X-LLM-Provider'] = state.ai.provider || 'gemini';
+          if (state.ai.model && state.ai.model.trim()) {
+            headers['X-LLM-Model'] = state.ai.model.trim();
+          }
+        }
+        return headers;
+      }
+
       const state = {
         selectedLevel: 'beginner',
         selectedDepth: 5,
@@ -722,7 +864,8 @@
         followUpPending: {}, // { lessonIdx: boolean }
         followUpError: {},   // { lessonIdx: { q, message } }
         lastGenerationError: null,
-        mobileSidebarOpen: false
+        mobileSidebarOpen: false,
+        ai: loadAiSettings()
       };
 
       // ============================================================
@@ -2827,6 +2970,19 @@ function getWithCache(key, compute) {
         viewLoading: document.getElementById('view-loading'),
         viewCourse: document.getElementById('view-course'),
         btnNewCourse: document.getElementById('btn-new-course'),
+        btnAiSettings: document.getElementById('btn-ai-settings'),
+        aiStatusDot: document.getElementById('ai-status-dot'),
+        aiSettingsModal: document.getElementById('ai-settings-modal'),
+        btnCloseAiSettings: document.getElementById('btn-close-ai-settings'),
+        aiSettingsForm: document.getElementById('ai-settings-form'),
+        aiModeStatus: document.getElementById('ai-mode-status'),
+        aiProviderSelect: document.getElementById('ai-provider-select'),
+        aiKeyInput: document.getElementById('ai-key-input'),
+        btnToggleKeyVisibility: document.getElementById('btn-toggle-key-visibility'),
+        aiModelInput: document.getElementById('ai-model-input'),
+        aiSettingsMsg: document.getElementById('ai-settings-msg'),
+        btnClearAiKey: document.getElementById('btn-clear-ai-key'),
+        formNote: document.getElementById('form-note'),
         btnRoadmap: document.getElementById('btn-roadmap'),
         roadmapModal: document.getElementById('roadmap-modal'),
         btnCloseRoadmap: document.getElementById('btn-close-roadmap'),
@@ -3269,6 +3425,19 @@ function getWithCache(key, compute) {
           const trimmed = text.trim();
           if (!trimmed || state.followUpPending[idx]) return;
 
+          // Default to instant offline hint when user has not configured an API key
+          if (!hasUserApiKey()) {
+            if (!state.followUps[idx]) state.followUps[idx] = [];
+            state.followUps[idx].push({
+              q: trimmed,
+              a: answerFollowUp(trimmed, lesson, c),
+              mode: 'offline'
+            });
+            delete state.followUpError[idx];
+            renderLesson();
+            return;
+          }
+
           state.followUpPending[idx] = true;
           delete state.followUpError[idx];
           renderLesson();
@@ -3281,7 +3450,7 @@ function getWithCache(key, compute) {
           try {
             const res = await fetch('/.netlify/functions/follow-up', {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
+              headers: getAiRequestHeaders(),
               body: JSON.stringify({
                 question: trimmed,
                 courseTitle: c.title,
@@ -3446,13 +3615,30 @@ function getWithCache(key, compute) {
 
         showLoadingState();
         el.loadingTitle.textContent = `Building your "${titleCase(query)}" course...`;
+
+        // Default to free Offline Mode when the user has not provided an API key
+        if (!hasUserApiKey()) {
+          el.loadingBar.style.width = '40%';
+          el.loadingStep.textContent = 'Preparing offline lessons, analogies & diagrams...';
+          setTimeout(() => {
+            el.loadingBar.style.width = '100%';
+            el.loadingStep.textContent = 'Ready!';
+            const offlineCourse = buildCourse(query, state.selectedLevel, state.selectedDepth);
+            offlineCourse.generatedBy = 'offline';
+            offlineCourse.sources = [];
+            offlineCourse.retrievalNote = 'Generated in free Offline Mode. Add your own API key in AI Settings to enable live AI + trusted documentation retrieval.';
+            openCourse(offlineCourse);
+          }, 360);
+          return;
+        }
+
         el.loadingStep.textContent = 'Checking trusted documentation sources...';
         el.loadingBar.style.width = '22%';
 
         const timers = [
           setTimeout(() => {
             el.loadingBar.style.width = '52%';
-            el.loadingStep.textContent = `Generating ${LEVEL_META[state.selectedLevel].label.toLowerCase()} lessons with AI...`;
+            el.loadingStep.textContent = `Generating ${LEVEL_META[state.selectedLevel].label.toLowerCase()} lessons with ${PROVIDER_DEFAULTS[state.ai.provider]?.label || 'AI'}...`;
           }, 900),
           setTimeout(() => {
             el.loadingBar.style.width = '82%';
@@ -3465,7 +3651,7 @@ function getWithCache(key, compute) {
         try {
           const res = await fetch('/.netlify/functions/generate-course', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: getAiRequestHeaders(),
             body: JSON.stringify({
               topic: query,
               level: state.selectedLevel,
@@ -3581,6 +3767,120 @@ function getWithCache(key, compute) {
 
       window.addEventListener('resize', updateMobileSidebarVisibility);
 
+      // AI Settings (BYOK) modal
+      let selectedStorage = state.ai.storage || 'session';
+
+      function renderStorageButtons() {
+        document.querySelectorAll('.ai-storage-btn').forEach(btn => {
+          const active = btn.dataset.storage === selectedStorage;
+          btn.style.background = active ? 'var(--primary)' : 'transparent';
+          btn.style.color = active ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
+        });
+      }
+
+      function updateModelPlaceholder() {
+        const p = el.aiProviderSelect.value;
+        const defModel = (PROVIDER_DEFAULTS[p] && PROVIDER_DEFAULTS[p].model) || 'gemini-2.5-flash';
+        el.aiModelInput.placeholder = `Default: ${defModel}`;
+      }
+
+      function showAiMsg(text, isError = false) {
+        el.aiSettingsMsg.textContent = text;
+        el.aiSettingsMsg.style.color = isError ? 'var(--error)' : 'var(--success)';
+        el.aiSettingsMsg.classList.remove('hidden');
+      }
+
+      function updateAiUi() {
+        const active = hasUserApiKey();
+        el.aiStatusDot.style.background = active ? 'var(--success)' : 'var(--muted-foreground)';
+        if (active) {
+          const meta = PROVIDER_DEFAULTS[state.ai.provider] || PROVIDER_DEFAULTS.gemini;
+          const activeModel = state.ai.model || meta.model;
+          const scopeLabel = state.ai.storage === 'local' ? 'saved on device' : 'this session';
+          el.aiModeStatus.textContent = `AI Mode active — ${meta.label} (${activeModel}, ${scopeLabel})`;
+          el.formNote.innerHTML = `AI Mode active (${escapeHtml(meta.label)}). <button type="button" id="inline-ai-link" style="color: var(--link); cursor: pointer; text-decoration: underline;">Manage key</button>`;
+        } else {
+          el.aiModeStatus.textContent = 'Offline Mode (default, no key saved)';
+          el.formNote.innerHTML = `Free Offline Mode (default). <button type="button" id="inline-ai-link" style="color: var(--link); cursor: pointer; text-decoration: underline;">Add your API key</button> for live AI + docs.`;
+        }
+        const inlineLink = document.getElementById('inline-ai-link');
+        if (inlineLink) inlineLink.addEventListener('click', openAiModal);
+      }
+
+      function openAiModal() {
+        el.aiProviderSelect.value = state.ai.provider || 'gemini';
+        el.aiKeyInput.value = state.ai.apiKey || '';
+        el.aiKeyInput.type = 'password';
+        el.btnToggleKeyVisibility.textContent = 'Show';
+        el.aiModelInput.value = state.ai.model || '';
+        selectedStorage = state.ai.storage || 'session';
+        renderStorageButtons();
+        updateModelPlaceholder();
+        el.aiSettingsMsg.classList.add('hidden');
+        el.aiSettingsModal.classList.remove('hidden');
+      }
+
+      function closeAiModal() {
+        el.aiSettingsModal.classList.add('hidden');
+      }
+
+      el.btnAiSettings.addEventListener('click', openAiModal);
+      el.btnCloseAiSettings.addEventListener('click', closeAiModal);
+      el.aiSettingsModal.addEventListener('click', (e) => {
+        if (e.target === el.aiSettingsModal) closeAiModal();
+      });
+
+      el.aiProviderSelect.addEventListener('change', updateModelPlaceholder);
+
+      el.btnToggleKeyVisibility.addEventListener('click', () => {
+        const isHidden = el.aiKeyInput.type === 'password';
+        el.aiKeyInput.type = isHidden ? 'text' : 'password';
+        el.btnToggleKeyVisibility.textContent = isHidden ? 'Hide' : 'Show';
+      });
+
+      document.querySelectorAll('.ai-storage-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedStorage = btn.dataset.storage;
+          renderStorageButtons();
+        });
+      });
+
+      el.aiSettingsForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const key = el.aiKeyInput.value.trim();
+        if (!key) {
+          showAiMsg('Please enter an API key, or tap Clear Key to stay in Offline Mode.', true);
+          return;
+        }
+        if (key.length < 8) {
+          showAiMsg('That API key looks too short. Please double-check and try again.', true);
+          return;
+        }
+        state.ai = {
+          provider: PROVIDER_DEFAULTS[el.aiProviderSelect.value] ? el.aiProviderSelect.value : 'gemini',
+          apiKey: key,
+          model: el.aiModelInput.value.trim(),
+          storage: selectedStorage
+        };
+        saveAiSettings(state.ai);
+        updateAiUi();
+        showAiMsg('Saved! New courses and follow-ups will use your AI key.');
+        setTimeout(closeAiModal, 650);
+      });
+
+      el.btnClearAiKey.addEventListener('click', () => {
+        clearAiSettings();
+        state.ai = { provider: 'gemini', apiKey: '', model: '', storage: 'session' };
+        el.aiKeyInput.value = '';
+        el.aiModelInput.value = '';
+        el.aiProviderSelect.value = 'gemini';
+        selectedStorage = 'session';
+        renderStorageButtons();
+        updateModelPlaceholder();
+        updateAiUi();
+        showAiMsg('Key cleared. StaySharp is back in free Offline Mode.');
+      });
+
       // Roadmap modal
       const openModal = () => el.roadmapModal.classList.remove('hidden');
       const closeModal = () => el.roadmapModal.classList.add('hidden');
@@ -3591,13 +3891,17 @@ function getWithCache(key, compute) {
         if (e.target === el.roadmapModal) closeModal();
       });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeModal();
+        if (e.key === 'Escape') {
+          closeModal();
+          closeAiModal();
+        }
       });
 
       // Boot
       renderLevelButtons();
       renderDepthButtons();
       renderPopularChips();
+      updateAiUi();
       showView('generator');
     })();
   </script>

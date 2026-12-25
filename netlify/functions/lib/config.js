@@ -12,11 +12,27 @@ function parsePositiveInt(value, fallback, min, max) {
   return num;
 }
 
+function getHeaderCaseInsensitive(headers, targetName) {
+  if (!headers || typeof headers !== 'object') return '';
+  const target = targetName.toLowerCase();
+  for (const key of Object.keys(headers)) {
+    if (key.toLowerCase() === target) {
+      const val = headers[key];
+      return typeof val === 'string' ? val.trim() : '';
+    }
+  }
+  return '';
+}
+
+function normalizeProvider(rawProvider) {
+  const cleaned = String(rawProvider || '').trim().toLowerCase();
+  return Object.prototype.hasOwnProperty.call(DEFAULT_MODELS, cleaned)
+    ? cleaned
+    : null;
+}
+
 function getConfig(env = process.env) {
-  const rawProvider = String(env.LLM_PROVIDER || 'gemini').trim().toLowerCase();
-  const provider = Object.prototype.hasOwnProperty.call(DEFAULT_MODELS, rawProvider)
-    ? rawProvider
-    : 'gemini';
+  const provider = normalizeProvider(env.LLM_PROVIDER) || 'gemini';
 
   const keyByProvider = {
     gemini: env.GEMINI_API_KEY,
@@ -32,6 +48,7 @@ function getConfig(env = process.env) {
     model,
     apiKey,
     hasApiKey: apiKey.length > 0,
+    keySource: apiKey.length > 0 ? 'server-env' : 'none',
     llmTimeoutMs: parsePositiveInt(env.LLM_TIMEOUT_MS, 25000, 3000, 55000),
     docFetchTimeoutMs: parsePositiveInt(env.DOC_FETCH_TIMEOUT_MS, 4500, 1000, 15000),
     maxSourceChars: parsePositiveInt(env.MAX_SOURCE_CHARS, 5000, 500, 12000),
@@ -41,7 +58,55 @@ function getConfig(env = process.env) {
   };
 }
 
+/**
+ * Resolve runtime configuration from optional user-supplied BYOK headers:
+ *   - X-LLM-API-Key   (user's API key; never logged or persisted)
+ *   - X-LLM-Provider  ("gemini" | "openai" | "anthropic")
+ *   - X-LLM-Model     (optional model override)
+ *
+ * Precedence:
+ *   1. User-supplied headers (if X-LLM-API-Key is non-empty)
+ *   2. Server environment variables (only if configured by site owner)
+ */
+function getRuntimeConfig(env = process.env, headers = {}) {
+  const base = getConfig(env);
+  const userApiKey = getHeaderCaseInsensitive(headers, 'x-llm-api-key');
+
+  if (!userApiKey) {
+    return base;
+  }
+
+  // Reject obviously invalid/oversized key values
+  if (userApiKey.length < 8 || userApiKey.length > 300) {
+    return {
+      ...base,
+      apiKey: '',
+      hasApiKey: false,
+      keySource: 'invalid-user-header'
+    };
+  }
+
+  const rawUserProvider = getHeaderCaseInsensitive(headers, 'x-llm-provider');
+  const provider = normalizeProvider(rawUserProvider) || base.provider;
+
+  const rawUserModel = getHeaderCaseInsensitive(headers, 'x-llm-model');
+  const safeModel = rawUserModel && /^[a-zA-Z0-9._:/-]{2,80}$/.test(rawUserModel)
+    ? rawUserModel
+    : DEFAULT_MODELS[provider];
+
+  return {
+    ...base,
+    provider,
+    model: safeModel,
+    apiKey: userApiKey,
+    hasApiKey: true,
+    keySource: 'user-header'
+  };
+}
+
 module.exports = {
   DEFAULT_MODELS,
-  getConfig
+  getConfig,
+  getRuntimeConfig,
+  normalizeProvider
 };

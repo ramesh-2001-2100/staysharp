@@ -8,7 +8,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
 
-const { getConfig } = require('../netlify/functions/lib/config');
+const { getConfig, getRuntimeConfig } = require('../netlify/functions/lib/config');
 const { LlmError } = require('../netlify/functions/lib/llm-adapter');
 const { selectTrustedSources } = require('../netlify/functions/lib/trusted-sources');
 const {
@@ -71,6 +71,30 @@ test('config defaults to gemini-2.5-flash and flags missing API key', () => {
   assert.equal(openaiCfg.provider, 'openai');
   assert.equal(openaiCfg.model, 'gpt-4o-mini');
   assert.equal(openaiCfg.hasApiKey, true);
+});
+
+test('getRuntimeConfig prefers user BYOK headers over server env and rejects invalid keys', () => {
+  const byok = getRuntimeConfig(
+    { LLM_PROVIDER: 'gemini', LLM_API_KEY: 'server-key-123456' },
+    {
+      'X-LLM-API-Key': 'user-key-987654321',
+      'X-LLM-Provider': 'openai',
+      'X-LLM-Model': 'gpt-4o-mini'
+    }
+  );
+  assert.equal(byok.hasApiKey, true);
+  assert.equal(byok.keySource, 'user-header');
+  assert.equal(byok.provider, 'openai');
+  assert.equal(byok.apiKey, 'user-key-987654321');
+  assert.equal(byok.model, 'gpt-4o-mini');
+
+  const shortKey = getRuntimeConfig({}, { 'x-llm-api-key': 'abc' });
+  assert.equal(shortKey.hasApiKey, false);
+  assert.equal(shortKey.keySource, 'invalid-user-header');
+
+  const noHeader = getRuntimeConfig({}, {});
+  assert.equal(noHeader.hasApiKey, false);
+  assert.equal(noHeader.keySource, 'none');
 });
 
 test('selectTrustedSources prioritizes official docs and MDN', () => {
@@ -278,6 +302,10 @@ test('index.html has zero exposed secrets, zero external CDNs, and valid JS synt
   assert.match(html, /\/\.netlify\/functions\/generate-course/);
   assert.match(html, /\/\.netlify\/functions\/follow-up/);
   assert.match(html, /Learning Sources/);
+  assert.match(html, /ai-settings-modal/);
+  assert.match(html, /X-LLM-API-Key/);
+  assert.match(html, /X-LLM-Provider/);
+  assert.match(html, /Clear Key/);
 
   const match = html.match(/<script>([\s\S]*?)<\/script>/);
   assert.ok(match, 'Expected inline <script> in index.html');
